@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0b0b0b">
+  <meta name="description" content="AUREUS — Perfumes de calidad premium. Encontrá tu próxima fragancia.">
+  <title>AUREUS — Perfumes</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
+
+    :root {
+      --bg: #0b0b0b;
+      --surface: #121212;
+      --surface-2: #181818;
+      --text: #f3f0e9;
+      --muted: #a6a198;
+      --line: rgba(236, 224, 199, .13);
+      --gold: #c4a878;
+      --gold-light: #dfc99f;
+      --max: 1160px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'DM Sans', sans-serif;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+    button, input { font: inherit; }
+    button { cursor: pointer; }
+    .container { width: min(var(--max), calc(100% - 48px)); margin: 0 auto; }
+
+    .announcement {
+      padding: 9px 16px;
+      text-align: center;
+      color: #d8c7a6;
+      background: #11100e;
+      border-bottom: 1px solid var(--line);
+      font-size: 11px;
+      letter-spacing: .13em;
+      text-transform: uppercase;
+    }
+    header {
+      position: sticky; top: 0; z-index: 10;
+      background: rgba(11,11,11,.88);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--line);
+    }
+    .nav {
+      min-height: 78px;
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 24px;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand-mark {
+      width: 35px; height: 35px; display: grid; place-items: center;
+      color: var(--gold-light); border: 1px solid rgba(196,168,120,.55);
+      font: 500 20px/1 'Manrope', sans-serif;
+      transform: rotate(45deg);
+    }
+    .brand-mark span { transform: rotate(-45deg); }
+    .brand-name {
+      font: 700 17px/1 'Manrope', sans-serif;
+      letter-spacing: .27em;
+    }
+    .nav-links { display: flex; align-items: center; gap: 34px; color: #d0cbc1; font-size: 13px; }
+    .nav-links a:hover { color: var(--gold-light); }
+    .nav-cta, .button {
+      display: inline-flex; align-items: center; justify-content: center;
+      min-height: 44px; padding: 0 20px; border: 1px solid var(--gold);
+      color: #17130d; background: var(--gold);
+      font-size: 12px; font-weight: 700; letter-spacing: .04em;
+      transition: .2s ease;
+    }
+    .nav-cta:hover, .button:hover { background: var(--gold-light); border-color: var(--gold-light); transform: translateY(-1px); }
+    .menu-toggle { display: none; border: 1px solid var(--line); color: var(--text); background: transparent; padding: 8px 11px; }
+
+    .hero {
+      min-height: 610px;
+      display: grid; align-items: center;
+      position: relative; overflow: hidden;
+      border-bottom: 1px solid var(--line);
+      background:
+        radial-gradient(ellipse at 76% 48%, rgba(160,128,80,.15), transparent 34%),
+        radial-gradient(ellipse at 18% 15%, rgba(255,255,255,.035), transparent 32%),
+        #0b0b0b;
+    }
+    .hero::after {
+      content: "A"; position: absolute; right: 9%; top: 50%; transform: translateY(-54%);
+      font: 800 clamp(260px, 42vw, 560px)/.8 'Manrope', sans-serif;
+      color: rgba(196,168,120,.045); pointer-events: none;
+    }
+    .hero-content { position: relative; z-index: 1; max-width: 650px; padding: 100px 0 112px; }
+    .eyebrow { color: var(--gold); font-size: 11px; letter-spacing: .22em; text-transform: uppercase; font-weight: 700; }
+    h1, h2, h3, p { margin-top: 0; }
+    h1 {
+      margin: 22px 0 20px; max-width: 640px;
+      font: 500 clamp(43px, 6.4vw, 76px)/1.08 'Manrope', sans-serif;
+      letter-spacing: -.055em;
+    }
+    h1 em { color: var(--gold-light); font-style: normal; }
+    .hero-copy { max-width: 465px; color: #b9b4aa; font-size: 16px; line-height: 1.8; margin-bottom: 32px; }
+    .hero-actions { display: flex; align-items: center; gap: 25px; flex-wrap: wrap; }
+    .text-link { color: #e8e1d4; font-size: 12px; border-bottom: 1px solid rgba(232,225,212,.4); padding-bottom: 5px; }
+    .text-link:hover { color: var(--gold-light); border-color: var(--gold-light); }
+
+    .trust-row {
+      display: grid; grid-template-columns: repeat(3,1fr);
+      border-bottom: 1px solid var(--line);
+    }
+    .trust-item { padding: 25px 22px; text-align: center; color: #c9c2b6; font-size: 12px; }
+    .trust-item + .trust-item { border-left: 1px solid var(--line); }
+    .trust-item strong { display: block; color: var(--gold-light); font: 600 11px 'Manrope', sans-serif; letter-spacing: .12em; text-transform: uppercase; margin-bottom: 5px; }
+
+    section { padding: 100px 0; }
+    .section-head { display: flex; justify-content: space-between; align-items: end; gap: 25px; margin-bottom: 38px; }
+    h2 { font: 500 clamp(30px,4vw,43px)/1.15 'Manrope',sans-serif; letter-spacing: -.04em; margin: 12px 0 0; }
+    .section-note { max-width: 330px; color: var(--muted); font-size: 13px; margin: 0; }
+    .toolbar { display: flex; gap: 12px; align-items: center; justify-content: space-between; margin-bottom: 25px; flex-wrap: wrap; }
+    .filters { display: flex; gap: 8px; flex-wrap: wrap; }
+    .filter {
+      border: 1px solid var(--line); background: transparent; color: #bdb7ac;
+      padding: 9px 15px; font-size: 11px; transition: .2s;
+    }
+    .filter:hover, .filter.active { color: #17130d; background: var(--gold); border-color: var(--gold); }
+    .search {
+      width: min(245px,100%); background: #111; color: var(--text);
+      border: 1px solid var(--line); outline: none; padding: 10px 13px; font-size: 12px;
+    }
+    .search:focus { border-color: var(--gold); }
+    .product-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 18px; }
+    .product-card {
+      background: var(--surface); border: 1px solid rgba(255,255,255,.055);
+      transition: transform .25s ease, border-color .25s ease; min-width: 0;
+    }
+    .product-card:hover { transform: translateY(-4px); border-color: rgba(196,168,120,.45); }
+    .product-visual {
+      height: 285px; position: relative; overflow: hidden; display: grid; place-items: center;
+      background: radial-gradient(ellipse at 50% 62%, rgba(196,168,120,.13), transparent 43%), #151515;
+    }
+    .product-visual::before {
+      content: ""; position: absolute; width: 150px; height: 150px; border-radius: 50%;
+      border: 1px solid rgba(196,168,120,.12);
+    }
+    .bottle {
+      position: relative; width: 83px; height: 166px; border: 1px solid rgba(220,199,160,.58);
+      border-radius: 15px 15px 10px 10px; background: linear-gradient(110deg,rgba(255,255,255,.18),rgba(255,255,255,.015) 35%,rgba(0,0,0,.28) 75%), #34302a;
+      box-shadow: 16px 20px 35px rgba(0,0,0,.4), inset 5px 0 12px rgba(255,255,255,.08);
+      display: flex; align-items: center; justify-content: center;
+    }
+    .bottle::before { content:""; position:absolute; top:-19px; width:31px; height:20px; background:linear-gradient(90deg,#5a4d39,#b39a6e,#4b4030); border-radius:4px 4px 1px 1px; }
+    .bottle::after { content:""; position:absolute; inset:9px; border:1px solid rgba(255,255,255,.08); border-radius:9px; }
+    .bottle-label { z-index:1; color:#e5d7bc; font:600 8px/1.5 'Manrope',sans-serif; letter-spacing:.1em; text-align:center; padding:5px; }
+    .product-info { padding: 19px 19px 20px; }
+    .product-category { color: var(--gold); font-size: 9px; letter-spacing: .16em; text-transform: uppercase; font-weight: 700; }
+    .product-info h3 { font: 600 16px 'Manrope',sans-serif; margin: 7px 0 5px; }
+    .product-info p { color: var(--muted); font-size: 11px; margin-bottom: 17px; }
+    .product-bottom { display: flex; align-items: center; justify-content: space-between; gap: 10px; border-top: 1px solid var(--line); padding-top: 14px; }
+    .price { color: #e9dfcd; font-size: 12px; }
+    .ask-link { color: var(--gold-light); font-size: 11px; border-bottom: 1px solid rgba(196,168,120,.5); padding-bottom: 3px; }
+    .empty { display:none; color:var(--muted); padding:35px 0; text-align:center; grid-column:1/-1; }
+
+    .manifesto {
+      background: #11100e; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
+      text-align: center; padding: 92px 24px;
+    }
+    .manifesto h2 { max-width: 720px; margin: 16px auto; }
+    .manifesto p { color: var(--muted); max-width: 520px; margin: 0 auto; font-size: 14px; line-height: 1.8; }
+    .contact { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 30px; }
+    .contact p { color: var(--muted); font-size: 14px; margin: 12px 0 0; }
+    footer { border-top: 1px solid var(--line); padding: 28px 0; color: #817c73; font-size: 11px; }
+    .footer-inner { display:flex; justify-content:space-between; gap:20px; align-items:center; }
+    .footer-brand { color:#ded5c6; letter-spacing:.22em; font:700 12px 'Manrope',sans-serif; }
+
+    @media (max-width: 800px) {
+      .nav-links { gap: 18px; }
+      .product-grid { grid-template-columns: repeat(2,1fr); }
+      .hero { min-height: 550px; }
+      section { padding: 78px 0; }
+    }
+    @media (max-width: 620px) {
+      .container { width: min(100% - 34px, var(--max)); }
+      .nav { min-height: 68px; }
+      .menu-toggle { display:block; }
+      .nav-links {
+        display:none; position:absolute; top:68px; left:0; right:0; padding:20px 24px 24px;
+        background:#0d0d0d; border-bottom:1px solid var(--line); flex-direction:column; align-items:stretch;
+      }
+      .nav-links.open { display:flex; }
+      .nav-links a { padding:7px 0; }
+      .nav-cta { text-align:center; }
+      .hero-content { padding:82px 0 90px; }
+      .hero-copy { font-size:14px; }
+      .trust-item { padding:19px 8px; font-size:10px; }
+      .trust-item strong { font-size:9px; }
+      .section-head { display:block; }
+      .section-note { margin-top:14px; }
+      .toolbar { align-items:stretch; }
+      .search { width:100%; }
+      .product-grid { grid-template-columns:1fr 1fr; gap:10px; }
+      .product-visual { height:210px; }
+      .bottle { transform:scale(.82); }
+      .product-info { padding:14px 12px; }
+      .product-info h3 { font-size:13px; }
+      .product-info p { font-size:10px; }
+      .product-bottom { align-items:flex-start; flex-direction:column; }
+      .contact { grid-template-columns:1fr; }
+      .contact .button { width:fit-content; }
+      .footer-inner { align-items:flex-start; flex-direction:column; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior:auto !important; transition:none !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="announcement">AUREUS · Calidad premium · Santa Fe</div>
+
+  <header>
+    <div class="container nav">
+      <a class="brand" href="#" aria-label="Aureus, inicio">
+        <span class="brand-mark"><span>A</span></span>
+        <span class="brand-name">AUREUS</span>
+      </a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Abrir menú" aria-expanded="false">Menú</button>
+      <nav class="nav-links" id="navLinks">
+        <a href="#inicio">Inicio</a>
+        <a href="#catalogo">Catálogo</a>
+        <a href="#nosotros">Nosotros</a>
+        <a href="#contacto">Contacto</a>
+        <a class="nav-cta" href="#catalogo">Ver perfumes</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="inicio">
+      <div class="container">
+        <div class="hero-content">
+          <div class="eyebrow">Una presencia que se siente</div>
+          <h1>El detalle que<br>completa tu <em>presencia.</em></h1>
+          <p class="hero-copy">Fragancias con carácter, calidad premium y una esencia que deja huella. Encontrá ese aroma que habla por vos.</p>
+          <div class="hero-actions">
+            <a class="button" href="#catalogo">Explorar catálogo</a>
+            <a class="text-link" href="#nosotros">Conocé AUREUS</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="container trust-row" aria-label="Beneficios">
+      <div class="trust-item"><strong>Calidad premium</strong>Fragancias seleccionadas</div>
+      <div class="trust-item"><strong>Atención personal</strong>Te ayudamos a elegir</div>
+      <div class="trust-item"><strong>Santa Fe</strong>Envíos en el día</div>
+    </div>
+
+    <section id="catalogo">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="eyebrow">Encontrá tu aroma</div>
+            <h2>El catálogo</h2>
+          </div>
+          <p class="section-note">Elegí por estilo, descubrí nuevas fragancias y encontrá la que mejor va con vos.</p>
+        </div>
+
+        <div class="toolbar">
+          <div class="filters" aria-label="Filtrar perfumes">
+            <button class="filter active" data-filter="todos">Todos</button>
+            <button class="filter" data-filter="fresco">Frescos</button>
+            <button class="filter" data-filter="intenso">Intensos</button>
+            <button class="filter" data-filter="dulce">Dulces</button>
+          </div>
+          <input class="search" id="searchInput" type="search" placeholder="Buscar un perfume..." aria-label="Buscar un perfume">
+        </div>
+
+        <div class="product-grid" id="productGrid">
+          <article class="product-card" data-name="le male elixir jean paul gaultier" data-tags="intenso dulce">
+            <div class="product-visual"><div class="bottle"><span class="bottle-label">LE MALE<br>ELIXIR</span></div></div>
+            <div class="product-info">
+              <span class="product-category">Jean Paul Gaultier</span>
+              <h3>Le Male Elixir</h3>
+              <p>Intenso · Dulce · Envolvente</p>
+              <div class="product-bottom"><span class="price">Consultar precio</span><a class="ask-link whatsapp-link" href="#">Consultar</a></div>
+            </div>
+          </article>
+
+          <article class="product-card" data-name="le male le parfum jean paul gaultier" data-tags="intenso">
+            <div class="product-visual"><div class="bottle" style="background:linear-gradient(110deg,rgba(255,255,255,.18),transparent 40%,rgba(0,0,0,.3)),#252a31"><span class="bottle-label">LE MALE<br>LE PARFUM</span></div></div>
+            <div class="product-info">
+              <span class="product-category">Jean Paul Gaultier</span>
+              <h3>Le Male Le Parfum</h3>
+              <p>Elegante · Especiado · Profundo</p>
+              <div class="product-bottom"><span class="price">Consultar precio</span><a class="ask-link whatsapp-link" href="#">Consultar</a></div>
+            </div>
+          </article>
+
+          <article class="product-card" data-name="le beau le parfum jean paul gaultier" data-tags="dulce fresco">
+            <div class="product-visual"><div class="bottle" style="background:linear-gradient(110deg,rgba(255,255,255,.18),transparent 40%,rgba(0,0,0,.3)),#29463d"><span class="bottle-label">LE BEAU<br>LE PARFUM</span></div></div>
+            <div class="product-info">
+              <span class="product-category">Jean Paul Gaultier</span>
+              <h3>Le Beau Le Parfum</h3>
+              <p>Fresco · Tropical · Dulce</p>
+              <div class="product-bottom"><span class="price">Consultar precio</span><a class="ask-link whatsapp-link" href="#">Consultar</a></div>
+            </div>
+          </article>
+
+          <article class="product-card" data-name="erba pura xerjoff" data-tags="dulce fresco">
+            <div class="product-visual"><div class="bottle" style="background:linear-gradient(110deg,rgba(255,255,255,.2),transparent 40%,rgba(0,0,0,.3)),#8a7446"><span class="bottle-label">ERBA<br>PURA</span></div></div>
+            <div class="product-info">
+              <span class="product-category">Xerjoff</span>
+              <h3>Erba Pura</h3>
+              <p>Frutal · Vibrante · Envolvente</p>
+              <div class="product-bottom"><span class="price">Consultar precio</span><a class="ask-link whatsapp-link" href="#">Consultar</a></div>
+            </div>
+          </article>
+
+          <article class="product-card" data-name="asad lattafa" data-tags="intenso dulce">
+            <div class="product-visual"><div class="bottle" style="background:linear-gradient(110deg,rgba(255,255,255,.17),transparent 40%,rgba(0,0,0,.3)),#252321"><span class="bottle-label">ASAD</span></div></div>
+            <div class="product-info">
+              <span class="product-category">Lattafa</span>
+              <h3>Asad</h3>
+              <p>Cálido · Especiado · Intenso</p>
+              <div class="product-bottom"><span class="price">Consultar precio</span><a class="ask-link whatsapp-link" href="#">Consultar</a></div>
+            </div>
+          </article>
+
+          <article class="product-card" data-name="odyssey homme armaf" data-tags="fresco intenso">
+            <div class="product-visual"><div class="bottle" style="background:linear-gradient(110deg,rgba(255,255,255,.17),transparent 40%,rgba(0,0,0,.3)),#343a3b"><span class="bottle-label">ODYSSEY<br>HOMME</span></div></div>
+            <div class="product-info">
+              <span class="product-category">Armaf</span>
+              <h3>Odyssey Homme</h3>
+              <p>Amaderado · Aromático · Versátil</p>
+              <div class="product-bottom"><span class="price">Consultar precio</span><a class="ask-link whatsapp-link" href="#">Consultar</a></div>
+            </div>
+          </article>
+        </div>
+        <p class="empty" id="emptyState">No encontramos perfumes con esa búsqueda.</p>
+      </div>
+    </section>
+
+    <section class="manifesto" id="nosotros">
+      <div class="eyebrow">La esencia de AUREUS</div>
+      <h2>Oler caro no tiene por qué costar una locura.</h2>
+      <p>Creemos que un buen perfume puede cambiar cómo te sentís y cómo te presentás. Por eso buscamos fragancias con personalidad, buena calidad y una excelente experiencia.</p>
+    </section>
+
+    <section id="contacto">
+      <div class="container contact">
+        <div>
+          <div class="eyebrow">¿No sabés cuál elegir?</div>
+          <h2>Encontramos tu próximo perfume.</h2>
+          <p>Contanos qué aromas te gustan y te ayudamos a elegir.</p>
+        </div>
+        <a class="button whatsapp-link" href="#">Hablar con AUREUS</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <span class="footer-brand">AUREUS</span>
+      <span>Calidad premium. Una esencia propia.</span>
+      <span>© <span id="year"></span> AUREUS</span>
+    </div>
+  </footer>
+
+  <script>
+    // CONFIGURACIÓN: reemplazá este texto por tu número con código de país, sin +, espacios ni guiones.
+    // Ejemplo de formato argentino: 549342XXXXXXXX
+    const WHATSAPP_NUMBER = "REEMPLAZAR_CON_TU_NUMERO";
+
+    document.querySelectorAll(".whatsapp-link").forEach(link => {
+      link.addEventListener("click", event => {
+        event.preventDefault();
+        if (!/^\d{10,15}$/.test(WHATSAPP_NUMBER)) {
+          alert("Antes de publicar, agregá tu número de WhatsApp en el archivo index.html.");
+          return;
+        }
+        const message = encodeURIComponent("¡Hola! Vi el catálogo de AUREUS y quiero consultar por un perfume.");
+        window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${message}`, "_blank", "noopener");
+      });
+    });
+
+    const searchInput = document.getElementById("searchInput");
+    const cards = [...document.querySelectorAll(".product-card")];
+    const filterButtons = [...document.querySelectorAll(".filter")];
+    const emptyState = document.getElementById("emptyState");
+    let activeFilter = "todos";
+
+    function updateProducts() {
+      const query = searchInput.value.trim().toLocaleLowerCase("es");
+      let visible = 0;
+      cards.forEach(card => {
+        const matchesText = card.dataset.name.includes(query);
+        const tags = card.dataset.tags.split(" ");
+        const matchesFilter = activeFilter === "todos" || tags.includes(activeFilter);
+        const show = matchesText && matchesFilter;
+        card.style.display = show ? "" : "none";
+        if (show) visible++;
+      });
+      emptyState.style.display = visible ? "none" : "block";
+    }
+
+    searchInput.addEventListener("input", updateProducts);
+    filterButtons.forEach(button => {
+      button.addEventListener("click", () => {
+        filterButtons.forEach(item => item.classList.remove("active"));
+        button.classList.add("active");
+        activeFilter = button.dataset.filter;
+        updateProducts();
+      });
+    });
+
+    const menuToggle = document.getElementById("menuToggle");
+    const navLinks = document.getElementById("navLinks");
+    menuToggle.addEventListener("click", () => {
+      const open = navLinks.classList.toggle("open");
+      menuToggle.setAttribute("aria-expanded", String(open));
+    });
+    navLinks.querySelectorAll("a").forEach(link => link.addEventListener("click", () => {
+      navLinks.classList.remove("open");
+      menuToggle.setAttribute("aria-expanded", "false");
+    }));
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
