@@ -965,7 +965,39 @@
       #categoryProductsView #activeCategoryTitle { font-size:30px !important; }
     }
 
-  </style>
+  
+    /* AUREUS · ficha detallada del producto y volumen destacado */
+    .product-card { cursor:pointer; }
+    .product-card:focus-visible { outline:2px solid #b99559; outline-offset:4px; }
+    #categoryProductsView .product-volume {
+      display:inline-flex !important; align-items:center; justify-content:center;
+      margin:9px 0 0 !important; padding:7px 13px !important;
+      color:#4b3516 !important; background:linear-gradient(135deg,#f4e4bd,#d4b477) !important;
+      border:1px solid #bd995b !important; border-radius:999px !important;
+      font-size:13px !important; font-weight:800 !important; letter-spacing:.12em !important;
+      box-shadow:0 3px 12px rgba(139,103,45,.15) !important;
+    }
+    .stock-status { display:inline-flex;align-items:center;gap:7px;padding:7px 12px;border-radius:999px;font-size:12px;font-weight:800;letter-spacing:.04em; }
+    .stock-status::before { content:"";width:8px;height:8px;border-radius:50%;background:currentColor; }
+    .stock-status.in-stock { color:#176b36;background:#e7f6ec;border:1px solid #b9e2c5; }
+    .stock-status.out-stock { color:#b42318;background:#fff0ef;border:1px solid #f2c2bf; }
+    .product-detail-view { margin-top:12px; }
+    .detail-back { margin:0 0 22px; }
+    .product-detail-layout { display:grid;grid-template-columns:minmax(0,1fr) minmax(280px,.9fr);gap:clamp(24px,5vw,60px);align-items:start; }
+    .detail-gallery { min-height:420px;position:relative;display:grid;place-items:center;background:#f6f5f2;border:1px solid #e8e5df;border-radius:18px;overflow:hidden;padding:24px; }
+    .detail-gallery img { max-width:100%;max-height:560px;width:auto;height:auto;object-fit:contain; }
+    .detail-gallery .gallery-arrow { width:44px;height:44px; }
+    .detail-copy { padding:10px 0; }
+    .detail-brand { color:#8a6b37;font-size:11px;font-weight:800;letter-spacing:.18em;text-transform:uppercase; }
+    .detail-copy h2 { color:#171717;font:600 clamp(30px,4vw,46px)/1.08 'Cormorant Garamond',Georgia,serif;margin:12px 0; }
+    .detail-volume { display:inline-flex;margin:5px 0 18px;padding:9px 16px;border-radius:999px;background:linear-gradient(135deg,#f4e4bd,#d4b477);border:1px solid #bd995b;color:#4b3516;font-size:15px;font-weight:800;letter-spacing:.12em; }
+    .detail-price { color:#171717;font-size:25px;font-weight:800;margin:18px 0; }
+    .detail-description { color:#555;line-height:1.8;font-size:15px;white-space:pre-line; }
+    .detail-stock { margin:18px 0; }
+    .detail-add { min-width:210px;margin-top:10px; }
+    .detail-add:disabled { opacity:.45;cursor:not-allowed; }
+    @media(max-width:700px){ .product-detail-layout{grid-template-columns:1fr;gap:20px}.detail-gallery{min-height:300px;max-height:430px}.detail-gallery img{max-height:390px}.detail-copy h2{font-size:34px}.detail-add{width:100%} }
+</style>
 </head>
 <body>
   <div class="announcement">AUREUS · Calidad premium · Santa Fe</div>
@@ -1057,6 +1089,10 @@
             <div class="catalog-subhead"><h3 id="activeCategoryTitle"></h3><button type="button" class="catalog-back" id="backToCategories">← Volver al catálogo</button></div>
             <div class="product-grid" id="productGrid"></div>
             <div class="empty" id="emptyState" aria-live="polite"></div>
+            <section id="productDetailView" class="product-detail-view" hidden aria-live="polite">
+              <button type="button" class="catalog-back detail-back" id="backToProducts">← Volver a los perfumes</button>
+              <div id="productDetailContent"></div>
+            </section>
           </div>
         </div>
         <p class="empty" id="loadingState" style="display:block">Cargando catálogo...</p>
@@ -1316,53 +1352,82 @@
     function backToCategories(){activeCategoryId=null;document.getElementById("categoryProductsView").hidden=true;document.getElementById("categoryProductsView").style.display="";document.getElementById("categoryGrid").hidden=false;document.getElementById("emptyState").style.display="none";if(searchInput)searchInput.value="";renderCategoryCards();window.scrollTo({top:document.getElementById("catalogo").offsetTop-80,behavior:"smooth"});}
     document.getElementById("backToCategories").addEventListener("click",backToCategories);
 
+    function closeProductDetail(){
+      const detail=document.getElementById("productDetailView");
+      detail.hidden=true;
+      document.getElementById("productGrid").style.display="grid";
+      document.getElementById("emptyState").style.display="";
+      document.getElementById("activeCategoryTitle").parentElement.style.display="";
+    }
+    document.getElementById("backToProducts").addEventListener("click",closeProductDetail);
+
+    function openProductDetail(product){
+      const grid=document.getElementById("productGrid"), empty=document.getElementById("emptyState");
+      const detail=document.getElementById("productDetailView"), content=document.getElementById("productDetailContent");
+      grid.style.display="none";empty.style.display="none";
+      document.getElementById("activeCategoryTitle").parentElement.style.display="none";
+      detail.hidden=false;content.replaceChildren();
+      const layout=document.createElement("div");layout.className="product-detail-layout";
+      const galleryBox=document.createElement("div");galleryBox.className="detail-gallery";
+      const gallery=Array.isArray(product.gallery_urls)&&product.gallery_urls.length?product.gallery_urls.filter(Boolean):(product.image_url?[product.image_url]:[]);
+      if(gallery.length){
+        const img=document.createElement("img");img.src=gallery[0];img.alt=product.name;galleryBox.append(img);
+        if(gallery.length>1){let index=0;const counter=document.createElement("span");counter.className="gallery-counter";counter.textContent=`1 / ${gallery.length}`;
+          const arrow=(dir)=>{const b=document.createElement("button");b.type="button";b.className=`gallery-arrow ${dir<0?"prev":"next"}`;b.textContent=dir<0?"‹":"›";b.setAttribute("aria-label",dir<0?"Foto anterior":"Foto siguiente");b.addEventListener("click",()=>{index=(index+dir+gallery.length)%gallery.length;img.src=gallery[index];counter.textContent=`${index+1} / ${gallery.length}`;});return b;};galleryBox.append(arrow(-1),arrow(1),counter);
+        }
+      }else{const placeholder=document.createElement("div");placeholder.className="bottle";const label=document.createElement("span");label.className="bottle-label";label.textContent=product.name;placeholder.append(label);galleryBox.append(placeholder);}
+      const copy=document.createElement("div");copy.className="detail-copy";
+      const brand=document.createElement("span");brand.className="detail-brand";brand.textContent=product.brand||"AUREUS";
+      const title=document.createElement("h2");title.textContent=product.name;
+      const volume=product.volume_ml?document.createElement("div"):null;if(volume){volume.className="detail-volume";volume.textContent=`${product.volume_ml} ml`;}
+      const price=document.createElement("div");price.className="detail-price";const hasPrice=product.price!==null&&product.price!==undefined&&product.price!=="";price.textContent=hasPrice?money(product.price):"Precio a confirmar";
+      const status=document.createElement("div");status.className="detail-stock";const inStock=product.available!==false;const statusLabel=document.createElement("span");statusLabel.className=`stock-status ${inStock?"in-stock":"out-stock"}`;statusLabel.textContent=inStock?"Disponible":"Sin Stock";status.append(statusLabel);
+      const description=document.createElement("p");description.className="detail-description";description.textContent=product.description||"Consultanos para conocer más detalles de esta fragancia.";
+      const add=document.createElement("button");add.type="button";add.className="add-cart detail-add";add.textContent=inStock?(hasPrice?"Agregar al carrito":"Consultar por WhatsApp"):"Sin Stock";add.disabled=!inStock;
+      if(inStock&&hasPrice)add.addEventListener("click",()=>addToCart(product.id));else if(inStock)add.addEventListener("click",()=>window.open(waLink(product.name),"_blank","noopener"));
+      copy.append(brand,title);if(volume)copy.append(volume);copy.append(price,status,description,add);layout.append(galleryBox,copy);content.append(layout);
+      detail.scrollIntoView({behavior:"smooth",block:"start"});
+    }
+
     function renderProducts() {
       const query = searchInput ? searchInput.value.trim().toLocaleLowerCase("es") : "";
       const grid=document.getElementById("productGrid");
       const categoryGrid=document.getElementById("categoryGrid");
       const categoryView=document.getElementById("categoryProductsView");
+      closeProductDetail();
       if(!activeCategoryId && !query){renderCategoryCards();return;}
       if(!activeCategoryId && query){categoryGrid.hidden=true;categoryView.hidden=false;categoryView.style.display="block";document.getElementById("activeCategoryTitle").textContent="Resultados de búsqueda";document.getElementById("backToCategories").hidden=false;}
       const visible = products.filter(product => {
         const category = categories.find(item => String(item.id) === String(product.category_id));
         const matchesCategory = !activeCategoryId || (activeCategoryId==="uncategorized" ? !product.category_id : String(product.category_id)===String(activeCategoryId));
         const matchesText = !query || [product.name, product.brand, product.description, category?.name].filter(Boolean).join(" ").toLocaleLowerCase("es").includes(query);
-        return product.available !== false && matchesCategory && matchesText;
+        return matchesCategory && matchesText;
       });
       grid.replaceChildren();
       visible.forEach(product => {
-        const category = categories.find(item => String(item.id) === String(product.category_id));
-        const card = document.createElement("article");card.className = "product-card";
-        const visual = document.createElement("div");visual.className = "product-visual";
-        const gallery = Array.isArray(product.gallery_urls) && product.gallery_urls.length ? product.gallery_urls.filter(Boolean) : (product.image_url ? [product.image_url] : []);
-        if (gallery.length) {
-          const galleryWrap=document.createElement("div");galleryWrap.className="product-gallery";
-          const img=document.createElement("img");img.className="category-product-image";img.src=gallery[0];img.alt=product.name;img.loading="lazy";img.style.cssText="display:block;width:auto;height:auto;max-width:100%;max-height:100%;object-fit:contain;object-position:center;padding:0;margin:auto;position:relative;z-index:1";galleryWrap.append(img);
-          if(gallery.length>1){let imageIndex=0;const counter=document.createElement("span");counter.className="gallery-counter";counter.textContent=`1 / ${gallery.length}`;const makeArrow=(direction)=>{const button=document.createElement("button");button.type="button";button.className=`gallery-arrow ${direction<0?"prev":"next"}`;button.setAttribute("aria-label",direction<0?"Ver foto anterior":"Ver foto siguiente");button.textContent=direction<0?"‹":"›";button.addEventListener("click",(event)=>{event.stopPropagation();const next=(imageIndex+direction+gallery.length)%gallery.length;img.classList.remove("gallery-exit-left","gallery-exit-right");img.classList.add(direction<0?"gallery-exit-right":"gallery-exit-left");window.setTimeout(()=>{imageIndex=next;img.src=gallery[imageIndex];img.classList.remove("gallery-exit-left","gallery-exit-right");counter.textContent=`${imageIndex+1} / ${gallery.length}`;},150);});return button;};galleryWrap.append(makeArrow(-1),makeArrow(1),counter);}
-          visual.append(galleryWrap);
-        } else {const bottle = document.createElement("div");bottle.className = "bottle";const label = document.createElement("span");label.className = "bottle-label";label.textContent = product.name;bottle.append(label);visual.append(bottle);}
-        const info = document.createElement("div");info.className = "product-info";
-        const brand = document.createElement("span");brand.className = "product-category";brand.textContent = product.brand || "AUREUS";
-        const title = document.createElement("h3");title.textContent = product.name;
-        const description = document.createElement("p");description.textContent = product.description || "";
-        const volume = product.volume_ml ? document.createElement("span") : null;
-        if(volume){volume.className="product-volume";volume.textContent=`${product.volume_ml} ml`;}
-        const bottom = document.createElement("div");bottom.className = "product-bottom";
-        const price = document.createElement("span");price.className = "price";const hasPrice = product.price !== null && product.price !== undefined && product.price !== "";price.textContent = hasPrice ? money(product.price) : "Precio a confirmar";
-        const add = document.createElement("button");add.className = "add-cart";add.type = "button";add.textContent = hasPrice ? "Agregar al carrito" : "Consultar";add.disabled = !hasPrice;
-        if (hasPrice) add.addEventListener("click", () => addToCart(product.id));else {add.disabled = false;add.addEventListener("click", () => window.open(waLink(product.name), "_blank", "noopener"));}
-        bottom.append(price, add);info.append(brand, title, description);if(volume)info.append(volume);info.append(bottom);card.append(visual, info);grid.append(card);
+        const card=document.createElement("article");card.className="product-card";card.tabIndex=0;card.setAttribute("role","button");card.setAttribute("aria-label",`Ver detalles de ${product.name}`);
+        card.addEventListener("click",()=>openProductDetail(product));card.addEventListener("keydown",event=>{if(event.key==="Enter"||event.key===" "){event.preventDefault();openProductDetail(product);}});
+        const visual=document.createElement("div");visual.className="product-visual";
+        const gallery=Array.isArray(product.gallery_urls)&&product.gallery_urls.length?product.gallery_urls.filter(Boolean):(product.image_url?[product.image_url]:[]);
+        if(gallery.length){const wrap=document.createElement("div");wrap.className="product-gallery";const img=document.createElement("img");img.className="category-product-image";img.src=gallery[0];img.alt=product.name;img.loading="lazy";img.style.cssText="display:block;width:auto;height:auto;max-width:100%;max-height:100%;object-fit:contain;object-position:center;padding:0;margin:auto;position:relative;z-index:1";wrap.append(img);
+          if(gallery.length>1){let imageIndex=0;const counter=document.createElement("span");counter.className="gallery-counter";counter.textContent=`1 / ${gallery.length}`;const makeArrow=direction=>{const button=document.createElement("button");button.type="button";button.className=`gallery-arrow ${direction<0?"prev":"next"}`;button.setAttribute("aria-label",direction<0?"Ver foto anterior":"Ver foto siguiente");button.textContent=direction<0?"‹":"›";button.addEventListener("click",event=>{event.stopPropagation();const next=(imageIndex+direction+gallery.length)%gallery.length;imageIndex=next;img.src=gallery[imageIndex];counter.textContent=`${imageIndex+1} / ${gallery.length}`;});return button;};wrap.append(makeArrow(-1),makeArrow(1),counter);}visual.append(wrap);
+        }else{const bottle=document.createElement("div");bottle.className="bottle";const label=document.createElement("span");label.className="bottle-label";label.textContent=product.name;bottle.append(label);visual.append(bottle);}
+        const info=document.createElement("div");info.className="product-info";const brand=document.createElement("span");brand.className="product-category";brand.textContent=product.brand||"AUREUS";const title=document.createElement("h3");title.textContent=product.name;const description=document.createElement("p");description.textContent=product.description||"";
+        const volume=product.volume_ml?document.createElement("span"):null;if(volume){volume.className="product-volume";volume.textContent=`${product.volume_ml} ml`;}
+        const bottom=document.createElement("div");bottom.className="product-bottom";const price=document.createElement("span");price.className="price";const hasPrice=product.price!==null&&product.price!==undefined&&product.price!=="";price.textContent=hasPrice?money(product.price):"Precio a confirmar";
+        const status=document.createElement("span");status.className=`stock-status ${product.available!==false?"in-stock":"out-stock"}`;status.textContent=product.available!==false?"Disponible":"Sin Stock";
+        bottom.append(price,status);info.append(brand,title,description);if(volume)info.append(volume);info.append(bottom);card.append(visual,info);grid.append(card);
       });
       const emptyState=document.getElementById("emptyState");
       if(visible.length){emptyState.style.display="none";emptyState.replaceChildren();}
-      else {emptyState.style.display="block";emptyState.replaceChildren();if(query){const box=document.createElement("div");box.className="no-results-help";const title=document.createElement("h3");title.textContent="¿Buscabas un aroma en particular?";const copy=document.createElement("p");copy.textContent="No lo encontramos en el catálogo, pero podemos ayudarte a conseguirlo. Escribinos y te asesoramos para encontrar el perfume que estás buscando.";const link=document.createElement("a");link.className="whatsapp-cta";const searchedName=searchInput.value.trim();const message=`¡Hola, AUREUS! Estoy buscando ${searchedName} y no lo encontré en el catálogo. ¿Me pueden ayudar a conseguirlo?`;link.href=`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;link.target="_blank";link.rel="noopener noreferrer";link.setAttribute("aria-label","Consultar por WhatsApp sobre el perfume buscado");link.innerHTML='<svg class="whatsapp-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.52 3.48A11.82 11.82 0 0 0 12.1 0C5.55 0 .22 5.32.22 11.87c0 2.1.55 4.15 1.6 5.96L.12 24l6.33-1.66a11.9 11.9 0 0 0 5.65 1.44h.01c6.55 0 11.88-5.33 11.88-11.88 0-3.17-1.23-6.15-3.47-8.42ZM12.1 21.76a9.9 9.9 0 0 1-5.04-1.38l-.36-.21-3.76.99 1-3.66-.24-.38a9.84 9.84 0 0 1-1.51-5.25c0-5.47 4.45-9.92 9.92-9.92a9.86 9.86 0 0 1 7.02 2.91 9.86 9.86 0 0 1 2.9 7.02c0 5.47-4.45 9.92-9.93 9.92Zm5.45-7.43c-.3-.15-1.77-.87-2.05-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.47-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.1-.2.15-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.49s1.07 2.89 1.22 3.09c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.08 1.77-.72 2.02-1.42.25-.7.25-1.3.17-1.42-.07-.13-.27-.2-.57-.35Z"/></svg><span>Consultar por WhatsApp</span>';box.append(title,copy,link);emptyState.append(box);}else{emptyState.textContent="Todavía no hay perfumes disponibles en esta sección.";}}
+      else{emptyState.style.display="block";emptyState.replaceChildren();if(query){const box=document.createElement("div");box.className="no-results-help";const title=document.createElement("h3");title.textContent="¿Buscabas un aroma en particular?";const copy=document.createElement("p");copy.textContent="No lo encontramos en el catálogo, pero podemos ayudarte a conseguirlo. Escribinos y te asesoramos para encontrar el perfume que estás buscando.";const link=document.createElement("a");link.className="whatsapp-cta";const searchedName=searchInput.value.trim();const message=`¡Hola, AUREUS! Estoy buscando ${searchedName} y no lo encontré en el catálogo. ¿Me pueden ayudar a conseguirlo?`;link.href=`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;link.target="_blank";link.rel="noopener noreferrer";link.textContent="Consultar por WhatsApp";box.append(title,copy,link);emptyState.append(box);}else{emptyState.textContent="Todavía no hay perfumes en esta sección.";}}
     }
 
     async function loadStore() {
       try {
         const [categoryResult, productResult, contentResult] = await Promise.all([
           db.from("categories").select("*").order("name"),
-          db.from("products").select("*").eq("available", true).order("created_at", { ascending: false }),
+          db.from("products").select("*").order("created_at", { ascending: false }),
           db.from("site_content").select("*")
         ]);
         if (categoryResult.error) throw categoryResult.error;
