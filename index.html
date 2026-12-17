@@ -3,11 +3,11 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#0b0b0b">
+  <meta name="theme-color" content="#2c211c">
   <meta name="description" content="AUREUS — Perfumes de calidad premium. Encontrá tu próxima fragancia.">
   <title>AUREUS — Perfumes</title>
   <style>
-    @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
+    @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap');
 
     :root {
       --bg: #0b0b0b;
@@ -23,6 +23,13 @@
 
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
+    section[id] { scroll-margin-top: 104px; }
+    @keyframes sectionArrive {
+      0% { opacity:.55; filter:blur(5px); transform:translateY(18px); }
+      100% { opacity:1; filter:blur(0); transform:translateY(0); }
+    }
+    .section-arrive { animation:sectionArrive .85s cubic-bezier(.2,.7,.2,1) both; }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior:auto; } .section-arrive { animation:none; } }
     body {
       margin: 0;
       background: var(--bg);
@@ -71,6 +78,7 @@
     }
     .nav-links { display: flex; align-items: center; gap: 34px; color: #d0cbc1; font-size: 13px; }
     .nav-links a:hover { color: var(--gold-light); }
+    .nav-links .nav-cta:hover { color:#fff; background:#211b13; border-color:var(--gold-light); box-shadow:0 0 0 1px rgba(226,196,139,.12), 0 5px 18px rgba(0,0,0,.22); }
     .nav-cta, .button {
       display: inline-flex; align-items: center; justify-content: center;
       min-height: 44px; padding: 0 20px; border: 1px solid var(--gold);
@@ -97,7 +105,16 @@
       color: rgba(196,168,120,.045); pointer-events: none;
     }
     .hero-content { position: relative; z-index: 1; max-width: 650px; padding: 100px 0 112px; }
-    .eyebrow { color: var(--gold); font-size: 11px; letter-spacing: .22em; text-transform: uppercase; font-weight: 700; }
+    .eyebrow { display:inline-flex; align-items:center; justify-content:center; width:fit-content; max-width:100%; padding:7px 14px; border:1px solid rgba(196,168,120,.38); border-radius:999px; color:var(--gold); font-size:10px; letter-spacing:.18em; text-transform:uppercase; font-weight:700; }
+    .button, .nav-cta { border-radius:999px; }
+    .filter { border-radius:999px; }
+    .product-category { display:inline-flex; align-items:center; border:1px solid rgba(196,168,120,.32); border-radius:999px; padding:5px 10px; }
+    .product-card { border-radius:14px; overflow:hidden; }
+    .product-visual { border-radius:13px 13px 0 0; }
+    .search { border-radius:999px; }
+    .text-link, .ask-link { transition:color .2s ease, border-color .2s ease; }
+    .trust-item { position:relative; }
+    .trust-item strong { display:inline-flex; align-items:center; justify-content:center; border:1px solid rgba(196,168,120,.32); border-radius:999px; padding:7px 12px; }
     h1, h2, h3, p { margin-top: 0; }
     h1 {
       margin: 22px 0 20px; max-width: 640px;
@@ -122,6 +139,18 @@
     .section-head { display: flex; justify-content: space-between; align-items: end; gap: 25px; margin-bottom: 38px; }
     h2 { font: 500 clamp(30px,4vw,43px)/1.15 'Manrope',sans-serif; letter-spacing: -.04em; margin: 12px 0 0; }
     .section-note { max-width: 330px; color: var(--muted); font-size: 13px; margin: 0; }
+    .catalog-help {
+      display:flex; align-items:center; justify-content:space-between; gap:20px;
+      margin:22px 0 24px; padding:20px 22px;
+      border:1px solid rgba(196,168,120,.28); border-radius:16px;
+      background:linear-gradient(135deg, rgba(196,168,120,.09), rgba(44,33,28,.42));
+    }
+    .catalog-help p { margin:0; max-width:650px; color:#d8cbb9; line-height:1.65; }
+    .catalog-whatsapp { flex:none; min-height:48px; white-space:nowrap; }
+    @media (max-width:620px) {
+      .catalog-help { align-items:stretch; flex-direction:column; padding:18px; gap:15px; }
+      .catalog-whatsapp { width:100%; justify-content:center; white-space:normal; }
+    }
     .toolbar { display: flex; gap: 12px; align-items: center; justify-content: space-between; margin-bottom: 25px; flex-wrap: wrap; }
     .filters { display: flex; gap: 8px; flex-wrap: wrap; }
     .filter {
@@ -129,11 +158,36 @@
       padding: 9px 15px; font-size: 11px; transition: .2s;
     }
     .filter:hover, .filter.active { color: #17130d; background: var(--gold); border-color: var(--gold); }
-    .search {
-      width: min(245px,100%); background: #111; color: var(--text);
-      border: 1px solid var(--line); outline: none; padding: 10px 13px; font-size: 12px;
-    }
-    .search:focus { border-color: var(--gold); }
+    .search-wrap { position:relative; display:flex; align-items:center; width:min(280px,100%); }
+    .search-icon { position:absolute; left:14px; width:17px; height:17px; fill:none; stroke:var(--gold); stroke-width:1.7; stroke-linecap:round; stroke-linejoin:round; pointer-events:none; }
+    .search { width:100%; background:#111; color:var(--text); border:1px solid var(--line); outline:none; padding:12px 14px 12px 42px; font-size:12px; border-radius:999px; }
+    .search:focus { border-color:var(--gold); box-shadow:0 0 0 3px rgba(196,168,120,.09); }
+    .empty { display:none; color:var(--muted); padding:26px 0; text-align:center; grid-column:1/-1; }
+    .empty-help { max-width:700px; margin:10px auto 0; padding:24px; border:1px solid rgba(196,168,120,.3); border-radius:16px; background:linear-gradient(135deg,rgba(196,168,120,.09),rgba(44,33,28,.42)); }
+    .empty-help h3 { color:#e8ddca; font:500 22px/1.2 Georgia,serif; margin:0 0 9px; }
+    .empty-help p { color:#d8cbb9; line-height:1.65; margin:0 auto 17px; max-width:560px; }
+    .empty-help .button { display:inline-flex; align-items:center; justify-content:center; gap:9px; }
+    .empty-help .whatsapp-icon { width:19px; height:19px; fill:currentColor; }
+    .category-grid { display:grid;grid-template-columns:repeat(3,1fr);gap:20px; }
+    .category-card { display:block;width:100%;padding:0;font:inherit;position:relative;min-height:300px;border:1px solid rgba(196,168,120,.28);border-radius:18px;overflow:hidden;background:linear-gradient(145deg,#30271d,#171512);cursor:pointer;text-align:left;color:#f3f0e9;isolation:isolate;transition:transform .45s,border-color .45s,box-shadow .45s; }
+    .category-card:hover { transform:translateY(-5px);border-color:rgba(196,168,120,.7);box-shadow:0 18px 38px rgba(0,0,0,.25); }
+    .category-card img { position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform .8s; }
+    .category-card:hover img { transform:scale(1.045); }
+    .category-card::after { content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(10,9,8,.05) 15%,rgba(10,9,8,.82) 100%); }
+    .category-card-copy { position:absolute;left:24px;right:24px;bottom:22px; }
+    .category-card-copy small { display:block;color:#dfc99f;font-size:10px;letter-spacing:.2em;text-transform:uppercase;margin-bottom:8px; }
+    .category-card-copy strong { display:block;font:600 30px/1.05 'Cormorant Garamond',Georgia,serif; }
+    .catalog-subhead {display:flex;align-items:center;justify-content:space-between;gap:16px;margin:4px 0 22px;}
+    .catalog-subhead h3 {font:600 30px 'Cormorant Garamond',Georgia,serif;margin:0;color:#eee5d8;}
+    .catalog-back {border:1px solid rgba(196,168,120,.42);border-radius:999px;background:transparent;color:#dfc99f;padding:10px 16px;font-size:12px;}
+    .catalog-back:hover {background:rgba(196,168,120,.1);}
+    #categoryProductsView:not([hidden]) { position:fixed; inset:0; z-index:1000; overflow-y:auto; overscroll-behavior:contain; background:var(--bg); padding:clamp(28px,5vw,64px) 0 70px; animation:categoryPageIn .42s cubic-bezier(.2,.7,.2,1) both; }
+    @keyframes categoryPageIn { from {opacity:0;transform:translateX(24px);filter:blur(5px)} to {opacity:1;transform:translateX(0);filter:blur(0)} }
+    .category-page-kicker { color:var(--gold); font-size:10px; letter-spacing:.24em; text-transform:uppercase; margin:0 0 8px; }
+    .catalog-subhead { padding-bottom:18px; border-bottom:1px solid var(--line); margin-bottom:28px; }
+    .catalog-back { white-space:nowrap; }
+    @media(max-width:520px){ #categoryProductsView:not([hidden]){padding:24px 0 48px}.catalog-subhead{align-items:flex-start;flex-direction:column;gap:14px;margin-bottom:20px}.catalog-subhead h3{font-size:31px}.catalog-back{padding:10px 15px} }
+    @media(max-width:760px){.category-grid{grid-template-columns:1fr 1fr;gap:11px}.category-card{min-height:210px;border-radius:13px}.category-card-copy{left:14px;right:12px;bottom:14px}.category-card-copy strong{font-size:22px}.catalog-subhead h3{font-size:25px}}
     .product-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 18px; }
     .product-card {
       background: var(--surface); border: 1px solid rgba(255,255,255,.055);
@@ -187,7 +241,7 @@
     @media (max-width: 620px) {
       .container { width: min(100% - 34px, var(--max)); }
       .nav { min-height: 68px; }
-      .menu-toggle { display:block; }
+      .menu-toggle { display:block; border-radius:999px; min-height:42px; padding:8px 16px; }
       .nav-links {
         display:none; position:absolute; top:68px; left:0; right:0; padding:20px 24px 24px;
         background:#0d0d0d; border-bottom:1px solid var(--line); flex-direction:column; align-items:stretch;
@@ -195,60 +249,570 @@
       .nav-links.open { display:flex; }
       .nav-links a { padding:7px 0; }
       .nav-cta { text-align:center; }
-      .hero-content { padding:82px 0 90px; }
+      .hero-content { padding:76px 0 82px; }
+      h1 { font-size:clamp(39px,11vw,58px); }
       .hero-copy { font-size:14px; }
       .trust-item { padding:19px 8px; font-size:10px; }
       .trust-item strong { font-size:9px; }
       .section-head { display:block; }
       .section-note { margin-top:14px; }
       .toolbar { align-items:stretch; }
-      .search { width:100%; }
+      .search-wrap { width:100%; }
       .product-grid { grid-template-columns:1fr 1fr; gap:10px; }
       .product-visual { height:210px; }
+      .product-card { border-radius:12px; }
       .bottle { transform:scale(.82); }
       .product-info { padding:14px 12px; }
       .product-info h3 { font-size:13px; }
       .product-info p { font-size:10px; }
       .product-bottom { align-items:flex-start; flex-direction:column; }
+      .product-bottom .ask-link { display:inline-flex; padding:8px 0 4px; }
+      .trust-row { grid-template-columns:1fr; padding:8px 0; }
+      .trust-item { padding:12px 8px; }
+      .trust-item + .trust-item { border-left:0; border-top:1px solid var(--line); }
       .contact { grid-template-columns:1fr; }
       .contact .button { width:fit-content; }
-      .footer-inner { align-items:flex-start; flex-direction:column; }
+      .footer-inner { align-items:center; flex-direction:column; text-align:center; }
+      .footer-brand { width:100%; text-align:center; font-size:28px; }
     }
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { scroll-behavior:auto !important; transition:none !important; }
     }
-  </style>
+
+
+    /* AUREUS · identidad cálida: crema, cuero y chocolate */
+    :root {
+      --bg: #f0e7d9;
+      --surface: #faf6ef;
+      --surface-2: #e7d9c6;
+      --text: #30231d;
+      --muted: #79695b;
+      --line: rgba(73,55,45,.17);
+      --gold: #947454;
+      --gold-light: #b18d67;
+    }
+    body { background: var(--bg); color: var(--text); }
+    header { background: rgba(240,231,217,.94); border-bottom-color: rgba(73,55,45,.16); }
+    .brand-mark { color:#8d6c4d; border-color:rgba(141,108,77,.55); }
+    .brand-name { color:#30231d; font-family:'Cormorant Garamond',serif; font-size:25px; font-weight:600; letter-spacing:.22em; }
+    .nav-links { color:#574437; }
+    .nav-links a:hover { color:#9a7754; }
+    .nav-cta,.button { color:#f8f1e8; background:#49372d; border-color:#49372d; }
+    .nav-cta:hover,.button:hover { color:#fffaf2; background:#634a3b; border-color:#634a3b; }
+    .menu-toggle { color:#49372d; border-color:rgba(73,55,45,.25); }
+    .announcement { color:#e9dcc9; background:#49372d; border-color:rgba(255,255,255,.12); }
+    .hero { background:radial-gradient(ellipse at 78% 45%,rgba(177,141,103,.22),transparent 36%),linear-gradient(115deg,#30231d,#49372d 58%,#38291f); border-color:rgba(255,255,255,.12); }
+    .hero::after { color:rgba(233,220,201,.055); }
+    .eyebrow { color:#987653; border-color:rgba(148,116,84,.4); }
+    .hero .eyebrow { color:#e3c9a8; border-color:rgba(227,201,168,.48); }
+    h1,h2 { font-family:'Cormorant Garamond',Georgia,serif; font-weight:500; letter-spacing:-.025em; }
+    h1 { font-size:clamp(54px,7vw,91px); line-height:.98; color:#f3e9dc; }
+    h1 em { color:#d9b98f; }
+    .hero-copy { color:#d4c5b5; }
+    .hero .button { background:#e5d2b8; color:#30231d; border-color:#e5d2b8; }
+    .hero .button:hover { background:#f1e4d2; border-color:#f1e4d2; }
+    .hero .text-link { color:#e9dcc9; border-color:rgba(233,220,201,.5); }
+    .trust-row { border-color:var(--line); }
+    .trust-item { color:#756252; }
+    .trust-item strong { color:#654a37; border-color:rgba(148,116,84,.35); }
+    #catalogo { background:#f0e7d9; }
+    h2 { color:#38291f; font-size:clamp(38px,4.5vw,54px); }
+    .section-note { color:#79695b; }
+    .filter { color:#6e5a49; border-color:rgba(73,55,45,.2); }
+    .filter:hover,.filter.active { color:#f8f1e8; background:#49372d; border-color:#49372d; }
+    .search { background:#faf6ef; color:#30231d; border-color:rgba(73,55,45,.22); }
+    .search::placeholder { color:#9a8877; }
+    .search:focus { border-color:#947454; }
+    .product-card { background:#faf6ef; border-color:rgba(73,55,45,.13); box-shadow:0 8px 26px rgba(73,55,45,.045); }
+    .product-card:hover { border-color:rgba(148,116,84,.55); box-shadow:0 14px 32px rgba(73,55,45,.09); }
+    .product-visual { background:radial-gradient(ellipse at 50% 65%,rgba(148,116,84,.16),transparent 48%),linear-gradient(145deg,#e9dece,#ded0bd); }
+    .product-visual::before { border-color:rgba(115,83,57,.2); }
+    .product-category { color:#8b6849; border-color:rgba(148,116,84,.34); }
+    .product-info h3 { color:#38291f; font-family:'Cormorant Garamond',Georgia,serif; font-size:23px; font-weight:600; line-height:1.05; }
+    .product-info p { color:#857363; }
+    .product-bottom { border-color:rgba(73,55,45,.15); }
+    .price { color:#49372d; font-weight:700; }
+    .ask-link { color:#896746; border-color:rgba(137,103,70,.5); }
+    .ask-link:hover { color:#49372d; }
+    .manifesto { background:#49372d; border-color:rgba(255,255,255,.12); }
+    .manifesto .eyebrow { color:#e1c7a5; border-color:rgba(225,199,165,.45); }
+    .manifesto h2 { color:#f3e8d9; }
+    .manifesto p { color:#d6c6b5; }
+    #contacto { background:#e8dccb; }
+    #contacto h2 { color:#38291f; }
+    #contacto p { color:#786656; }
+    footer { background:#2c211c; color:#c2b09d; border-color:rgba(255,255,255,.1); }
+    .footer-brand { color:#eee0cd; font-family:'Cormorant Garamond',serif; font-size:18px; letter-spacing:.2em; }
+    @media (max-width:620px) {
+      .nav-links { background:#f0e7d9; border-color:rgba(73,55,45,.16); }
+      h1 { font-size:clamp(52px,13vw,70px); }
+      .product-info h3 { font-size:20px; }
+    }
+
+
+    /* AUREUS · regreso a la paleta oscura, cálida y sofisticada */
+    :root {
+      --bg:#0b0b0a;
+      --surface:#141311;
+      --surface-2:#201b16;
+      --text:#eee7dc;
+      --muted:#b4a795;
+      --line:rgba(196,168,120,.18);
+      --gold:#b99a68;
+      --gold-light:#d8bf91;
+    }
+    body { background:#0b0b0a; color:#eee7dc; }
+    header { background:rgba(11,11,10,.94); border-bottom-color:rgba(196,168,120,.18); }
+    .brand-name { color:#eee7dc; }
+    .brand-mark { color:#d8bf91; border-color:rgba(216,191,145,.55); }
+    .nav-links { color:#d4c8b7; }
+    .nav-links a:hover { color:#d8bf91; }
+    .nav-cta,.button { color:#17130e; background:#b99a68; border-color:#b99a68; }
+    .nav-cta:hover,.button:hover { color:#17130e; background:#d8bf91; border-color:#d8bf91; }
+    .menu-toggle { color:#eee7dc; border-color:rgba(196,168,120,.3); }
+    .announcement { color:#d8bf91; background:#17130f; border-color:rgba(196,168,120,.18); }
+    .hero { background:radial-gradient(ellipse at 78% 45%,rgba(185,154,104,.16),transparent 36%),linear-gradient(115deg,#0b0b0a,#211a13 58%,#100e0b); border-color:rgba(196,168,120,.16); }
+    .hero::after { color:rgba(216,191,145,.055); }
+    .eyebrow { color:#c2a477; border-color:rgba(194,164,119,.42); }
+    .hero .eyebrow { color:#e2cda9; border-color:rgba(226,205,169,.42); }
+    h1,h2 { color:#eee7dc; font-family:'Cormorant Garamond',Georgia,serif; }
+    h1 { color:#f1e9dd; }
+    h1 em { color:#d8bf91; }
+    .hero-copy { color:#c8bba9; }
+    .hero .button { background:#d8bf91; color:#21180f; border-color:#d8bf91; }
+    .hero .button:hover { background:#ead9b9; border-color:#ead9b9; }
+    .hero .text-link { color:#e8dcc9; }
+    .trust-row { border-color:rgba(196,168,120,.18); }
+    .trust-item { color:#b9aa97; }
+    .trust-item strong { color:#d8bf91; border-color:rgba(196,168,120,.32); }
+    #catalogo { background:#100f0d; }
+    h2 { color:#eee5d8; }
+    .section-note { color:#b4a795; }
+    .filter { color:#d1c2ae; border-color:rgba(196,168,120,.25); background:transparent; }
+    .filter:hover,.filter.active { color:#17130e; background:#b99a68; border-color:#b99a68; }
+    .search { background:#171512; color:#eee7dc; border-color:rgba(196,168,120,.25); }
+    .search::placeholder { color:#988b7a; }
+    .search:focus { border-color:#b99a68; }
+    .product-card { background:#171512; border-color:rgba(196,168,120,.16); box-shadow:0 8px 26px rgba(0,0,0,.22); }
+    .product-card:hover { border-color:rgba(196,168,120,.48); box-shadow:0 14px 32px rgba(0,0,0,.34); }
+    .product-visual { background:radial-gradient(ellipse at 50% 65%,rgba(185,154,104,.16),transparent 48%),linear-gradient(145deg,#30271d,#1b1712); }
+    .product-visual::before { border-color:rgba(216,191,145,.2); }
+    .product-category { color:#d0b184; border-color:rgba(196,168,120,.32); }
+    .product-info h3 { color:#eee5d8; }
+    .product-info p { color:#aa9d8c; }
+    .product-bottom { border-color:rgba(196,168,120,.17); }
+    .price { color:#d8bf91; }
+    .ask-link { color:#c8a978; border-color:rgba(200,169,120,.5); }
+    .ask-link:hover { color:#ead9b9; }
+    .manifesto { background:#211a13; border-color:rgba(196,168,120,.2); }
+    .manifesto .eyebrow { color:#e0c79d; }
+    .manifesto h2 { color:#f1e7d9; }
+    .manifesto p { color:#c8b9a6; }
+    #contacto { background:#15120f; }
+    #contacto h2 { color:#eee5d8; }
+    #contacto p { color:#b9aa97; }
+    footer { background:#090908; color:#b9aa97; border-color:rgba(196,168,120,.16); }
+    .footer-brand { color:#e8c987; }
+    .footer-inner { justify-content:center; text-align:center; flex-wrap:wrap; }
+    .footer-brand { display:block; width:100%; text-align:center; font-size:30px; letter-spacing:.28em; color:#e5c47d; text-shadow:0 1px 0 #fff0c8, 0 2px 10px rgba(211,171,91,.22); }
+    .footer-inner > span:not(.footer-brand) { text-align:center; }
+
+    /* Encabezado: espacio para el futuro isotipo y AUREUS centrado */
+    .nav { position:relative; justify-content:flex-end; }
+    .brand-mark { position:absolute; left:0; top:50%; transform:translateY(-50%) rotate(45deg); }
+    .brand-name.top-brand {
+      position:absolute; z-index:1; left:50%; top:50%; transform:translate(-50%,-50%);
+      display:block; width:max-content; color:#e5c47d;
+      font-family:'Cormorant Garamond',Georgia,serif; font-size:30px;
+      font-weight:600; letter-spacing:.28em;
+      text-shadow:0 1px 0 rgba(255,240,200,.55), 0 2px 10px rgba(211,171,91,.2);
+      transition:color .2s ease, text-shadow .2s ease;
+    }
+    .brand-name.top-brand:hover { color:#fff0c8; text-shadow:0 1px 0 rgba(255,240,200,.65), 0 3px 14px rgba(211,171,91,.3); }
+    .nav-links, .header-actions, .brand-mark { position:relative; z-index:2; }
+    .whatsapp-cta {
+      display:inline-flex; align-items:center; gap:11px;
+      color:#d8bf91 !important; background:transparent !important;
+      border:1.5px solid #25a56a !important;
+      box-shadow:0 0 0 1px rgba(37,165,106,.08), inset 0 0 18px rgba(37,165,106,.045);
+      padding:0 22px;
+    }
+    .whatsapp-cta:hover { color:#f0e7d9 !important; background:rgba(37,165,106,.12) !important; border-color:#35c782 !important; }
+    .whatsapp-icon { width:19px; height:19px; fill:#35c782; flex:none; }
+    @media (max-width:620px) {
+      .nav-links { background:#11100e; border-color:rgba(196,168,120,.2); }
+      .brand-mark { left:2px; width:31px; height:31px; font-size:18px; }
+      .brand-name.top-brand { font-size:22px; letter-spacing:.18em; }
+      .nav { gap:10px; }
+      .whatsapp-cta { width:100%; justify-content:center; }
+    }
+
+
+    /* AUREUS · blanco cálido, contraste limpio y carrito */
+    :root {
+      --bg:#f7f7f5; --surface:#ffffff; --surface-2:#efeee9;
+      --text:#242321; --muted:#77736c; --line:rgba(49,44,36,.13);
+      --gold:#a98750; --gold-light:#c3a875;
+    }
+    body { background:#f7f7f5; color:#242321; }
+    header { background:rgba(255,255,253,.95); border-bottom:1px solid rgba(49,44,36,.12); }
+    .announcement { background:#f0eee8; color:#8b7047; border-color:rgba(49,44,36,.1); }
+    .brand-name { color:#242321; }
+    .nav-links { color:#4e4a43; }
+    .nav-links a:hover { color:#9a7845; }
+    .nav-cta,.button { background:#292722; border-color:#292722; color:#fff; }
+    .nav-cta:hover,.button:hover { background:#a98750; border-color:#a98750; color:#fff; }
+    .menu-toggle { color:#292722; border-color:rgba(49,44,36,.22); }
+    .hero { background:radial-gradient(ellipse at 78% 45%,rgba(190,164,119,.19),transparent 38%),linear-gradient(115deg,#fff,#f1efe9 62%,#e9e5dc); border-color:rgba(49,44,36,.1); }
+    .hero::after { color:rgba(169,135,80,.07); }
+    .eyebrow { color:#927343; border-color:rgba(169,135,80,.38); }
+    .hero .eyebrow { color:#80643a; border-color:rgba(128,100,58,.35); }
+    h1,h2 { color:#242321; }
+    h1 { color:#242321; }
+    h1 em { color:#9a7845; }
+    .hero-copy { color:#65615a; }
+    .hero .button { background:#292722; border-color:#292722; color:#fff; }
+    .hero .button:hover { background:#a98750; border-color:#a98750; }
+    .hero .text-link { color:#4d4942; }
+    .trust-row { border-color:rgba(49,44,36,.12); }
+    .trust-item { color:#65615a; }
+    .trust-item strong { color:#927343; border-color:rgba(169,135,80,.32); }
+    #catalogo { background:#fff; }
+    h2 { color:#242321; }
+    .section-note { color:#77736c; }
+    .search { background:#fff; color:#242321; border-color:rgba(49,44,36,.2); }
+    .search::placeholder { color:#96918a; }
+    .search:focus { border-color:#a98750; }
+    .product-card { background:#fff; border-color:rgba(49,44,36,.12); box-shadow:0 8px 26px rgba(34,31,25,.055); }
+    .product-card:hover { border-color:rgba(169,135,80,.55); box-shadow:0 14px 32px rgba(34,31,25,.1); }
+    .product-visual { background:radial-gradient(ellipse at 50% 65%,rgba(185,154,104,.2),transparent 48%),linear-gradient(145deg,#f0eee9,#e3dfd6); }
+    .product-visual::before { border-color:rgba(169,135,80,.25); }
+    .product-category { color:#927343; border-color:rgba(169,135,80,.3); }
+    .product-info h3 { color:#242321; }
+    .product-info p { color:#77736c; }
+    .product-bottom { border-color:rgba(49,44,36,.12); }
+    .price { color:#4d3b24; font-weight:700; }
+    .ask-link { color:#80643a; border-color:rgba(128,100,58,.5); }
+    .ask-link:hover { color:#292722; }
+    .manifesto { background:#efeee9; border-color:rgba(49,44,36,.12); }
+    .manifesto .eyebrow { color:#80643a; }
+    .manifesto h2 { color:#242321; }
+    .manifesto p { color:#65615a; }
+    #contacto { background:#f2f0eb; }
+    #contacto h2 { color:#242321; }
+    #contacto p { color:#65615a; }
+    footer { background:#242321; color:#c9c3b8; border-color:rgba(49,44,36,.12); }
+    .footer-brand { color:#e1c58e; }
+    .empty-help { background:#f4f1e9; border-color:rgba(169,135,80,.3); }
+    .empty-help h3 { color:#292722; }
+    .empty-help p { color:#65615a; }
+    .whatsapp-cta { color:#292722 !important; }
+    .nav { justify-content:space-between; }
+    .header-actions { margin-left:auto; display:flex; align-items:center; gap:12px; }
+    .cart-trigger { display:inline-flex; align-items:center; gap:8px; min-height:42px; padding:0 14px; border:1px solid rgba(169,135,80,.45); border-radius:999px; background:#fff; color:#292722; font-size:12px; font-weight:700; transition:.2s; }
+    .cart-trigger:hover,.cart-trigger[aria-expanded="true"] { background:#292722; color:#fff; border-color:#292722; }
+    .cart-trigger svg { width:17px; height:17px; fill:none; stroke:currentColor; stroke-width:1.6; stroke-linecap:round; stroke-linejoin:round; }
+    .cart-count { display:grid; place-items:center; min-width:19px; height:19px; padding:0 5px; border-radius:99px; background:#a98750; color:#fff; font-size:10px; }
+    .cart-money { display:inline-flex; align-items:center; gap:6px; padding:8px 11px; border-radius:999px; border:1px solid rgba(169,135,80,.35); background:#f5f1e8; color:#72572f; font-size:12px; font-weight:700; white-space:nowrap; }
+    .cart-panel { position:absolute; right:max(24px,calc((100vw - var(--max))/2)); top:calc(100% + 9px); z-index:30; width:min(390px,calc(100vw - 28px)); max-height:min(70vh,580px); overflow:auto; padding:18px; background:#fff; color:#292722; border:1px solid rgba(49,44,36,.14); border-radius:18px; box-shadow:0 18px 55px rgba(25,22,17,.17); }
+    .cart-panel[hidden] { display:none; }
+    .cart-panel-head { display:flex; align-items:center; justify-content:space-between; padding-bottom:12px; border-bottom:1px solid rgba(49,44,36,.1); }
+    .cart-panel-head strong { font:600 22px 'Cormorant Garamond',Georgia,serif; }
+    .cart-panel-head button { border:0; background:transparent; color:#77736c; font-size:25px; line-height:1; }
+    .cart-items { display:grid; gap:13px; padding:14px 0; }
+    .cart-empty { margin:0; color:#77736c; font-size:13px; text-align:center; padding:16px 0; }
+    .cart-item { display:grid; grid-template-columns:62px 1fr auto; gap:11px; align-items:center; }
+    .cart-item img,.cart-item-placeholder { width:62px; height:68px; object-fit:contain; border-radius:9px; background:#f0eee9; }
+    .cart-item-placeholder { display:grid; place-items:center; color:#a98750; font:600 18px Georgia,serif; }
+    .cart-item-name { margin:0 0 3px; font-size:12px; font-weight:700; line-height:1.35; }
+    .cart-item-price { margin:0; color:#80643a; font-size:12px; }
+    .cart-quantity { display:flex; align-items:center; gap:8px; margin-top:7px; }
+    .cart-quantity button { width:23px; height:23px; border:1px solid rgba(49,44,36,.18); border-radius:50%; background:#fff; color:#292722; }
+    .cart-quantity span { min-width:12px; text-align:center; font-size:11px; }
+    .cart-item-remove { border:0; background:transparent; color:#8b8174; font-size:11px; text-decoration:underline; }
+    .cart-total-row { display:flex; align-items:center; justify-content:space-between; padding-top:13px; border-top:1px solid rgba(49,44,36,.12); font-size:13px; }
+    .cart-total-row strong { color:#72572f; font-size:16px; }
+    .checkout-actions { display:grid; gap:10px; margin-top:15px; }
+    .checkout-start { width:100%; min-height:44px; border:1px solid #171715; border-radius:999px; background:#171715; color:#fff; font-size:12px; font-weight:700; letter-spacing:.04em; transition:.2s; }
+    .checkout-start:hover { background:#34322d; border-color:#34322d; }
+    .checkout-form { display:grid; gap:9px; padding-top:13px; border-top:1px solid rgba(49,44,36,.12); }
+    .checkout-form[hidden] { display:none; }
+    .checkout-form label { color:#514b42; font-size:12px; font-weight:700; }
+    .checkout-form input { width:100%; min-height:42px; padding:0 12px; border:1px solid rgba(49,44,36,.2); border-radius:9px; background:#fff; color:#292722; font:inherit; font-size:13px; }
+    .checkout-form input:focus { outline:2px solid rgba(169,135,80,.25); border-color:#a98750; }
+    .checkout-submit { width:100%; min-height:44px; border:1px solid #198754; border-radius:999px; background:#198754; color:#fff; font-size:12px; font-weight:700; transition:.2s; }
+    .checkout-submit:hover { background:#11663e; border-color:#11663e; }
+    .checkout-note { margin:0; color:#77736c; font-size:10px; line-height:1.5; }
+    .add-cart { min-height:38px; padding:0 14px; border:1px solid #292722; border-radius:999px; background:#292722; color:#fff; font-size:11px; font-weight:700; transition:.2s; }
+    .add-cart:hover { background:#a98750; border-color:#a98750; }
+    .add-cart:disabled { opacity:.55; cursor:not-allowed; }
+    .product-bottom { align-items:center; }
+    @media(max-width:620px) {
+      .nav { min-height:68px; }
+      .header-actions { gap:7px; }
+      .cart-trigger { min-height:38px; padding:0 10px; gap:6px; font-size:11px; }
+      .cart-money { padding:7px 8px; font-size:10px; }
+      .menu-toggle { min-height:38px; padding:7px 11px; }
+      .nav-links { background:#fff; border-color:rgba(49,44,36,.12); }
+      .cart-panel { right:12px; top:calc(100% + 7px); }
+      .product-bottom { flex-direction:column; align-items:stretch; }
+      .add-cart { width:100%; }
+      .price { font-size:11px; }
+      .brand-name.top-brand { font-size:22px; letter-spacing:.15em; }
+      .brand-mark { width:27px; height:27px; font-size:16px; }
+    }
+
+  
+    /* AUREUS · equilibrio entre blanco y negro */
+    .announcement { background:#171715; color:#d5bd8d; border-color:rgba(169,135,80,.22); }
+    .hero { background:radial-gradient(ellipse at 78% 45%,rgba(169,135,80,.18),transparent 38%),linear-gradient(115deg,#111110,#242321 62%,#171614); border-color:rgba(169,135,80,.22); }
+    .hero h1, .hero h2 { color:#f5f1e9; }
+    .hero h1 em { color:#d0b17a; }
+    .hero-copy, .hero .text-link, .hero .trust-item { color:#c8c2b7; }
+    .hero .eyebrow { color:#d7bd8b; border-color:rgba(215,189,139,.38); }
+    .hero .trust-row { border-color:rgba(255,255,255,.14); }
+    .hero .trust-item strong { color:#d7bd8b; }
+    .product-visual { background:radial-gradient(ellipse at 50% 65%,rgba(185,154,104,.22),transparent 48%),linear-gradient(145deg,#292825,#111110); }
+    .product-visual::before { border-color:rgba(215,189,139,.28); }
+    .manifesto { background:linear-gradient(120deg,#171715,#292722); border-color:rgba(169,135,80,.22); }
+    .manifesto .eyebrow { color:#d7bd8b; border-color:rgba(215,189,139,.35); }
+    .manifesto h2 { color:#f5f1e9; }
+    .manifesto p { color:#c8c2b7; }
+    #contacto { background:#20201e; }
+    #contacto h2 { color:#f5f1e9; }
+    #contacto p { color:#c8c2b7; }
+    #contacto .eyebrow { color:#d7bd8b; border-color:rgba(215,189,139,.35); }
+    #contacto .button { background:#d0b17a; border-color:#d0b17a; color:#201b12; }
+    #contacto .button:hover { background:#e1c997; border-color:#e1c997; }
+    @media(max-width:620px) { .hero { background:linear-gradient(145deg,#111110,#242321); } }
+
+    /* Ajustes solicitados: encabezado oscuro, orden de navegación y mayor contraste */
+    header { background:rgba(17,17,16,.98); border-bottom:1px solid rgba(196,168,120,.25); }
+    .brand-name { color:#f3eee5; }
+    .brand-mark { color:#d8bf91; border-color:rgba(216,191,145,.5); }
+    .nav-links { color:#e3ddd2; }
+    .nav-links .nav-cta { color:#171512; background:#c3a875; border-color:#c3a875; }
+    .nav-links .nav-cta:hover { color:#fff; background:#3a3022; border-color:#d8bf91; }
+    .nav-links a:not(.nav-cta):hover { color:#d8bf91; }
+    .cart-trigger { background:#171715; color:#f2ece1; border-color:rgba(216,191,145,.55); }
+    .cart-trigger:hover,.cart-trigger[aria-expanded="true"] { background:#c3a875; color:#171512; border-color:#c3a875; }
+    .cart-count { background:#c3a875; color:#171512; }
+    .menu-toggle { color:#f2ece1; border-color:rgba(216,191,145,.4); }
+    .product-card { border:1px solid rgba(169,135,80,.42); border-radius:16px; background:#fff; box-shadow:0 8px 26px rgba(34,31,25,.075); }
+    .product-card:hover { border-color:#a98750; box-shadow:0 15px 34px rgba(34,31,25,.13); }
+    .product-info { background:#fff; }
+    .search-wrap { display:flex; align-items:center; width:min(100%,620px); position:relative; }
+    .search { width:100%; min-height:54px; padding:0 20px 0 52px; border:2px solid #b18d55; border-radius:999px; background:#fff; color:#242321; font-size:15px; box-shadow:0 5px 18px rgba(80,60,30,.11); transition:border-color .2s,box-shadow .2s,background .2s; }
+    .search::placeholder { color:#77716a; opacity:1; }
+    .search:focus { outline:none; border-color:#8c6937; background:#fffdf9; box-shadow:0 0 0 4px rgba(169,135,80,.18),0 8px 22px rgba(80,60,30,.12); }
+    .search-icon { position:absolute; left:19px; width:19px; height:19px; fill:none; stroke:#8c6937; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; pointer-events:none; }
+    @media(max-width:620px) {
+      .nav-links { background:#171715; border-color:rgba(196,168,120,.25); }
+      .nav-links .nav-cta { color:#171512; }
+      .header-actions { gap:7px; }
+      .cart-trigger { min-height:38px; padding:0 10px; gap:6px; font-size:11px; }
+      .search { min-height:52px; font-size:14px; }
+    }
+
+
+    /* Ajustes finales: marca más presente, encabezado limpio y CTA legible */
+    header { border-bottom:0 !important; box-shadow:0 5px 20px rgba(0,0,0,.22); }
+    .brand-mark { border:0 !important; outline:0 !important; box-shadow:none !important; transform:translateY(-50%) !important; }
+    .brand-mark span { display:block; color:#d8bf91; font-family:'Cormorant Garamond',Georgia,serif; font-size:30px; font-weight:600; }
+    .brand-name.top-brand { font-size:38px !important; letter-spacing:.30em !important; color:#f0d69e !important; opacity:1 !important; text-shadow:0 1px 0 rgba(255,240,200,.55),0 3px 16px rgba(211,171,91,.24) !important; }
+    .whatsapp-cta, #contacto .whatsapp-cta, .empty-help .whatsapp-cta {
+      color:#fff !important; background:#167a4b !important; border:1.5px solid #25a56a !important;
+      text-shadow:none !important; box-shadow:0 7px 22px rgba(0,0,0,.22),0 0 0 1px rgba(37,165,106,.14) !important;
+    }
+    .whatsapp-cta span { color:#fff !important; }
+    .whatsapp-cta .whatsapp-icon { fill:#fff !important; }
+    .whatsapp-cta:hover, #contacto .whatsapp-cta:hover, .empty-help .whatsapp-cta:hover { background:#11663e !important; border-color:#43d18b !important; color:#fff !important; }
+    @media(max-width:620px) {
+      .brand-name.top-brand { font-size:25px !important; letter-spacing:.19em !important; }
+      .brand-mark span { font-size:26px; }
+    }
+    /* Navegación lenta: el blur se aplica como una capa de pantalla completa,
+       no al contenido, para evitar bordes transparentes o líneas blancas. */
+    html { scroll-behavior:auto !important; }
+    body::after {
+      content:""; position:fixed; inset:0; z-index:99999; pointer-events:none;
+      opacity:0; backdrop-filter:blur(0); -webkit-backdrop-filter:blur(0);
+      background:rgba(12,11,9,0); transition:opacity .34s ease, backdrop-filter .34s ease;
+    }
+    body.is-navigating::after {
+      opacity:1; backdrop-filter:blur(2.2px); -webkit-backdrop-filter:blur(2.2px);
+      background:rgba(12,11,9,.035);
+    }
+    .section-arrive { animation:sectionArrive 1.15s cubic-bezier(.18,.68,.25,1) both !important; }
+
+    /* Marca alineada a la izquierda, sin isotipo inclinado ni superposición. */
+    .nav { display:flex; justify-content:space-between !important; align-items:center; }
+    .brand-mark { display:none !important; }
+    .brand-name.top-brand {
+      position:static !important; left:auto !important; top:auto !important;
+      transform:none !important; margin:0 auto 0 0 !important;
+      width:auto !important; z-index:3 !important; display:block !important;
+      font-size:38px !important; letter-spacing:.30em !important;
+      line-height:1 !important; white-space:nowrap;
+    }
+    .nav-links { margin-left:auto; }
+    .header-actions { margin-left:12px; }
+    @media(max-width:620px) {
+      .brand-name.top-brand { font-size:25px !important; letter-spacing:.16em !important; }
+      .nav { justify-content:space-between !important; }
+      .header-actions { margin-left:6px; }
+    }
+
+
+    /* Quiénes somos ocupa el mismo encuadre del hero: cambia el contenido, no la página. */
+    .hero { isolation:isolate; }
+    .hero-content, .hero-about { grid-area:1 / 1; transition:opacity .65s ease, transform .85s cubic-bezier(.2,.7,.2,1), filter .65s ease; }
+    .hero-content { opacity:1; transform:translateX(0); filter:blur(0); }
+    .hero-about { position:relative; z-index:2; display:grid; grid-template-columns:1fr 1fr; align-items:center; gap:clamp(24px,6vw,76px); width:min(var(--max),calc(100% - 48px)); margin:0 auto; padding:82px 0; opacity:0; visibility:hidden; pointer-events:none; transform:translateX(54px); filter:blur(9px); }
+    .hero-about-visual { min-height:330px; display:grid; place-items:center; position:relative; }
+    .hero-about-visual::after { content:""; position:absolute; top:0; bottom:0; right:-14%; width:42%; background:linear-gradient(90deg,transparent,rgba(196,168,120,.17),transparent); filter:blur(27px); pointer-events:none; }
+    .hero-about-logo { width:min(100%,390px); aspect-ratio:1.12; display:flex; align-items:center; justify-content:center; flex-direction:column; gap:12px; border:1px dashed rgba(196,168,120,.28); background:radial-gradient(ellipse at center,rgba(196,168,120,.13),rgba(196,168,120,.025) 52%,transparent 76%); color:rgba(223,201,159,.58); }
+    .hero-about-logo span { font:500 clamp(110px,17vw,180px)/.8 'Cormorant Garamond',Georgia,serif; opacity:.5; }
+    .hero-about-logo small { font-size:9px; letter-spacing:.22em; text-transform:uppercase; color:#9a8b73; }
+    .hero-about-copy { position:relative; padding:22px 0 22px 38px; }
+    .hero-about-copy::before { content:""; position:absolute; left:0; top:3%; bottom:3%; width:1px; background:linear-gradient(transparent,rgba(196,168,120,.62),transparent); box-shadow:0 0 22px rgba(196,168,120,.2); }
+    .hero-about-copy h2 { max-width:520px; margin:20px 0; color:#f3f0e9; font:500 clamp(34px,4.4vw,54px)/1.08 'Cormorant Garamond',Georgia,serif; letter-spacing:-.025em; }
+    .hero-about-copy h2 em { color:var(--gold-light); font-style:normal; }
+    .hero-about-copy p { max-width:500px; color:#b9b2a6; font-size:14px; line-height:1.9; }
+    .hero-about-back { margin-top:18px; border:1px solid rgba(196,168,120,.55); color:#e4d2b2; background:transparent; padding:12px 18px; font-size:11px; letter-spacing:.08em; text-transform:uppercase; }
+    .hero.about-open .hero-content { opacity:0; visibility:hidden; pointer-events:none; transform:translateX(-54px); filter:blur(9px); }
+    .hero.about-open .hero-about { opacity:1; visibility:visible; pointer-events:auto; transform:translateX(0); filter:blur(0); }
+    @media(max-width:720px) {
+      .hero-about { grid-template-columns:1fr; gap:8px; padding:44px 0 52px; }
+      .hero-about-visual { min-height:180px; }
+      .hero-about-logo { width:min(62%,240px); }
+      .hero-about-logo span { font-size:100px; }
+      .hero-about-copy { padding:22px 0 0; }
+      .hero-about-copy::before { top:0; bottom:auto; left:0; right:0; width:auto; height:1px; background:linear-gradient(90deg,transparent,rgba(196,168,120,.62),transparent); }
+      .hero-about-copy h2 { font-size:35px; margin:13px 0; }
+      .hero-about-copy p { font-size:12px; line-height:1.7; }
+    }
+    @media(prefers-reduced-motion:reduce) { .hero-content,.hero-about { transition:none; } }
+
+
+    /* Marco elegante: conserva la identidad oscura y suma crema solo en detalles. */
+    .hero {
+      width:calc(100% - 48px); max-width:1480px; margin:26px auto 30px;
+      min-height:610px; border:1px solid rgba(196,168,120,.28);
+      border-radius:28px; overflow:hidden;
+      box-shadow:0 18px 48px rgba(0,0,0,.20);
+    }
+    .hero-about-logo {
+      border-color:rgba(223,201,159,.32);
+      background:radial-gradient(ellipse at center,rgba(223,201,159,.12),rgba(223,201,159,.025) 56%,transparent 78%);
+      color:rgba(223,201,159,.62);
+    }
+    .hero-about-logo small { color:#b9a98b; }
+    .hero-about-copy h2 { color:#f3f0e9; }
+    .hero-about-copy p { color:#c5beb2; }
+    .hero-about-copy::before { background:linear-gradient(transparent,rgba(223,201,159,.65),transparent); }
+    .hero-about-back { border-radius:999px; border-color:rgba(223,201,159,.55); color:#e4d2b2; background:rgba(223,201,159,.045); }
+    .hero-about-back:hover { color:#171512; background:#dfc99f; border-color:#dfc99f; }
+
+    /* Al abrir Quiénes somos, el contenido inicial se desplaza a la derecha y se desvanece con blur. */
+    .hero-content, .hero-about {
+      transition:opacity 1.05s cubic-bezier(.2,.65,.25,1),
+                 transform 1.25s cubic-bezier(.18,.72,.2,1),
+                 filter 1.05s ease, visibility 0s linear 1.25s;
+      will-change:transform,opacity,filter;
+    }
+    .hero-content { transform:translate3d(0,0,0); filter:blur(0); }
+    .hero-about { transform:translate3d(-76px,0,0); filter:blur(13px); }
+    .hero.about-open .hero-content {
+      opacity:0; visibility:hidden; pointer-events:none;
+      transform:translate3d(76px,0,0); filter:blur(13px);
+      transition:opacity 1.05s cubic-bezier(.2,.65,.25,1),transform 1.25s cubic-bezier(.18,.72,.2,1),filter 1.05s ease,visibility 0s linear 1.25s;
+    }
+    .hero.about-open .hero-about {
+      opacity:1; visibility:visible; pointer-events:auto;
+      transform:translate3d(0,0,0); filter:blur(0);
+      transition:opacity 1.05s cubic-bezier(.2,.65,.25,1),transform 1.25s cubic-bezier(.18,.72,.2,1),filter 1.05s ease,visibility 0s;
+    }
+    @media(max-width:720px) {
+      .hero { width:calc(100% - 24px); margin:14px auto 22px; min-height:620px; border-radius:22px; }
+      .hero-content { padding:76px 0 84px; }
+      .hero-about { padding:38px 0 44px; }
+      .hero-about-visual { min-height:150px; }
+    }
+    @media(prefers-reduced-motion:reduce) {
+      .hero-content,.hero-about { transition:none !important; filter:none !important; transform:none !important; }
+    }
+
+    /* AUREUS · contraste de la vista interna de cada categoría */
+    #categoryProductsView:not([hidden]) { background:#100f0d !important; color:#eee7dc !important; }
+    #categoryProductsView .category-page-kicker { color:#c9a873 !important; }
+    #categoryProductsView .catalog-subhead h3 { color:#f1e9dd !important; }
+    #categoryProductsView .catalog-back { color:#e7d4b4 !important; background:#1b1712 !important; border-color:rgba(196,168,120,.55) !important; }
+    #categoryProductsView .catalog-back:hover { color:#15110c !important; background:#d8bf91 !important; }
+    #categoryProductsView .product-card { background:#171512 !important; border-color:rgba(196,168,120,.2) !important; color:#eee7dc !important; }
+    #categoryProductsView .product-info h3 { color:#f1e9dd !important; }
+    #categoryProductsView .product-info p { color:#b4a795 !important; }
+    #categoryProductsView .product-category { color:#d8bf91 !important; }
+    #categoryProductsView .price { color:#e0c38f !important; }
+    #categoryProductsView .product-bottom { border-color:rgba(196,168,120,.2) !important; }
+</style>
 </head>
 <body>
   <div class="announcement">AUREUS · Calidad premium · Santa Fe</div>
 
   <header>
     <div class="container nav">
-      <a class="brand" href="#" aria-label="Aureus, inicio">
-        <span class="brand-mark"><span>A</span></span>
-        <span class="brand-name">AUREUS</span>
-      </a>
-      <button class="menu-toggle" id="menuToggle" aria-label="Abrir menú" aria-expanded="false">Menú</button>
+      <span class="brand-mark" aria-label="Espacio reservado para el logo de AUREUS"><span>A</span></span>
+      <a class="brand-name top-brand" href="#inicio" aria-label="AUREUS, volver al inicio">AUREUS</a>
       <nav class="nav-links" id="navLinks">
-        <a href="#inicio">Inicio</a>
-        <a href="#catalogo">Catálogo</a>
-        <a href="#nosotros">Nosotros</a>
+        <a class="nav-cta" href="#catalogo">Catálogo</a>
         <a href="#contacto">Contacto</a>
-        <a class="nav-cta" href="#catalogo">Ver perfumes</a>
       </nav>
+      <div class="header-actions">
+        <button class="cart-trigger" id="cartTrigger" type="button" aria-expanded="false" aria-controls="cartPanel">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2.1 10.1a2 2 0 0 0 2 1.6h8.7a2 2 0 0 0 1.9-1.4L22 8H6"/><circle cx="10" cy="20" r="1"/><circle cx="18" cy="20" r="1"/></svg>
+          <span>Carrito</span><span class="cart-count" id="cartCount">0</span>
+        </button>
+        <button class="menu-toggle" id="menuToggle" aria-label="Abrir menú" aria-expanded="false">Menú</button>
+      </div>
+      <div class="cart-panel" id="cartPanel" hidden>
+        <div class="cart-panel-head"><strong>Tu carrito</strong><button type="button" id="cartClose" aria-label="Cerrar carrito">×</button></div>
+        <div class="cart-items" id="cartItems"><p class="cart-empty">Todavía no agregaste productos.</p></div>
+        <div class="cart-total-row" id="cartTotalRow" hidden><span>Total</span><strong id="cartTotal">$0</strong></div>
+        <div class="checkout-actions" id="checkoutActions" hidden>
+          <button class="checkout-start" id="checkoutStart" type="button">Finalizar compra</button>
+          <form class="checkout-form" id="checkoutForm" hidden>
+            <label for="checkoutName">¿A nombre de quién hacemos el pedido?</label>
+            <input id="checkoutName" name="name" type="text" autocomplete="name" maxlength="70" placeholder="Tu nombre" required>
+            <button class="checkout-submit" type="submit">Enviar pedido por WhatsApp</button>
+            <p class="checkout-note">Te vamos a redirigir a WhatsApp con el detalle del pedido para que puedas enviarlo.</p>
+          </form>
+        </div>
+      </div>
     </div>
   </header>
 
   <main>
     <section class="hero" id="inicio">
-      <div class="container">
+      <div class="container" style="display:grid;align-items:center;">
         <div class="hero-content">
-          <div class="eyebrow">Una presencia que se siente</div>
-          <h1>El detalle que<br>completa tu <em>presencia.</em></h1>
-          <p class="hero-copy">Fragancias con carácter, calidad premium y una esencia que deja huella. Encontrá ese aroma que habla por vos.</p>
+          <div class="eyebrow">NO TODOS DEJAN HUELLA.</div>
+          <h1>Hacé que te <em>recuerden.</em></h1>
+          <p class="hero-copy">Aromas intensos, sofisticados y con personalidad. Encontrá esa fragancia que convierte cada momento en algo memorable, sin gastar una fortuna.</p>
           <div class="hero-actions">
-            <a class="button" href="#catalogo">Explorar catálogo</a>
-            <a class="text-link" href="#nosotros">Conocé AUREUS</a>
+            <button class="button" id="aboutToggle" type="button" aria-expanded="false">Quiénes somos</button>
+          </div>
+        </div>
+        <div class="hero-about" id="heroAbout" aria-hidden="true">
+          <div class="hero-about-visual" aria-label="Espacio reservado para el logo de AUREUS">
+            <div class="hero-about-logo"><span>A</span><small>Tu logo va acá</small></div>
+          </div>
+          <div class="hero-about-copy">
+            <div class="eyebrow">QUIÉNES SOMOS</div>
+            <h2>Una esencia propia. <em>Una huella que permanece.</em></h2>
+            <p>En AUREUS creemos que un buen perfume puede cambiar cómo te sentís y cómo te recuerdan. Por eso seleccionamos fragancias intensas, sofisticadas y con personalidad, con calidad premium y a un precio que tiene sentido.</p>
+            <p>Queremos que encontrar tu próximo aroma sea una experiencia cercana, simple y personal. No se trata solo de usar un perfume: se trata de encontrar uno que hable de vos.</p>
+            <button class="hero-about-back" id="aboutBack" type="button">Volver</button>
           </div>
         </div>
       </div>
@@ -264,29 +828,28 @@
       <div class="container">
         <div class="section-head">
           <div>
-            <div class="eyebrow">Encontrá tu aroma</div>
-            <h2>El catálogo</h2>
+            <h2>Catálogo</h2>
           </div>
-          <p class="section-note">Elegí por estilo, descubrí nuevas fragancias y encontrá la que mejor va con vos.</p>
         </div>
 
         <div class="toolbar">
-          <div class="filters" id="categoryFilters" aria-label="Filtrar perfumes">
-            <button class="filter active" data-filter="todos">Todos</button>
-          </div>
-          <input class="search" id="searchInput" type="search" placeholder="Buscar un perfume..." aria-label="Buscar un perfume">
+          <label class="search-wrap" aria-label="Buscar perfumes">
+            <svg class="search-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg>
+            <input class="search" id="searchInput" type="search" placeholder="Buscar un perfume..." autocomplete="off">
+          </label>
         </div>
 
-        <div class="product-grid" id="productGrid"></div>
-        <p class="empty" id="emptyState">No encontramos perfumes con esa búsqueda.</p>
+        <div class="category-grid" id="categoryGrid"></div>
+        <div id="categoryProductsView" hidden aria-label="Productos de la categoría">
+          <div class="container">
+            <p class="category-page-kicker">AUREUS · CATÁLOGO</p>
+            <div class="catalog-subhead"><h3 id="activeCategoryTitle"></h3><button type="button" class="catalog-back" id="backToCategories">← Volver al catálogo</button></div>
+            <div class="product-grid" id="productGrid"></div>
+          </div>
+        </div>
+        <div class="empty" id="emptyState" aria-live="polite"></div>
         <p class="empty" id="loadingState" style="display:block">Cargando catálogo...</p>
       </div>
-    </section>
-
-    <section class="manifesto" id="nosotros">
-      <div class="eyebrow">La esencia de AUREUS</div>
-      <h2>Oler caro no tiene por qué costar una locura.</h2>
-      <p>Creemos que un buen perfume puede cambiar cómo te sentís y cómo te presentás. Por eso buscamos fragancias con personalidad, buena calidad y una excelente experiencia.</p>
     </section>
 
     <section id="contacto">
@@ -296,7 +859,7 @@
           <h2>Encontramos tu próximo perfume.</h2>
           <p>Contanos qué aromas te gustan y te ayudamos a elegir.</p>
         </div>
-        <a class="button" href="https://wa.me/5493424364821?text=Hola%20AUREUS%2C%20quiero%20asesoramiento%20para%20elegir%20un%20perfume." target="_blank" rel="noopener">Hablar con AUREUS</a>
+        <a class="button whatsapp-cta" href="https://wa.me/5493424364821?text=Hola%20AUREUS%2C%20quiero%20asesoramiento%20para%20elegir%20un%20perfume." target="_blank" rel="noopener" aria-label="Contactanos por WhatsApp"><svg class="whatsapp-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.52 3.48A11.82 11.82 0 0 0 12.1 0C5.55 0 .22 5.32.22 11.87c0 2.1.55 4.15 1.6 5.96L.12 24l6.33-1.66a11.9 11.9 0 0 0 5.65 1.44h.01c6.55 0 11.88-5.33 11.88-11.88 0-3.17-1.23-6.15-3.47-8.42ZM12.1 21.76a9.9 9.9 0 0 1-5.04-1.38l-.36-.21-3.76.99 1-3.66-.24-.38a9.84 9.84 0 0 1-1.51-5.25c0-5.47 4.45-9.92 9.92-9.92a9.86 9.86 0 0 1 7.02 2.91 9.86 9.86 0 0 1 2.9 7.02c0 5.47-4.45 9.92-9.93 9.92Zm5.45-7.43c-.3-.15-1.77-.87-2.05-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.47-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.49s1.07 2.89 1.22 3.09c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.08 1.77-.72 2.02-1.42.25-.7.25-1.3.17-1.42-.07-.13-.27-.2-.57-.35Z"/></svg><span>Contactanos por WhatsApp</span></a>
       </div>
     </section>
   </main>
@@ -319,12 +882,122 @@
 
     const grid = document.getElementById("productGrid");
     const searchInput = document.getElementById("searchInput");
-    const filters = document.getElementById("categoryFilters");
     const emptyState = document.getElementById("emptyState");
     const loadingState = document.getElementById("loadingState");
     let products = [];
     let categories = [];
-    let activeFilter = "todos";
+    let activeCategoryId = null;
+    let cart = [];
+    const cartTrigger = document.getElementById("cartTrigger");
+    const cartPanel = document.getElementById("cartPanel");
+    const cartItems = document.getElementById("cartItems");
+    const cartCount = document.getElementById("cartCount");
+    const cartTotal = document.getElementById("cartTotal");
+    const cartTotalRow = document.getElementById("cartTotalRow");
+
+    function money(value) {
+      return new Intl.NumberFormat("es-AR", { style: "currency", currency: "ARS", maximumFractionDigits: 0 }).format(Number(value) || 0);
+    }
+    function addToCart(productId) {
+      const product = products.find(item => String(item.id) === String(productId));
+      if (!product || product.price === null || product.price === undefined || product.price === "") return;
+      const existing = cart.find(item => String(item.id) === String(productId));
+      if (existing) existing.quantity += 1;
+      else cart.push({ id: product.id, name: product.name, price: Number(product.price), image_url: product.image_url || "", quantity: 1 });
+      renderCart();
+    }
+    function changeCartQuantity(productId, amount) {
+      const item = cart.find(entry => String(entry.id) === String(productId));
+      if (!item) return;
+      item.quantity += amount;
+      if (item.quantity <= 0) cart = cart.filter(entry => String(entry.id) !== String(productId));
+      renderCart();
+    }
+    function renderCart() {
+      const quantity = cart.reduce((sum,item) => sum + item.quantity, 0);
+      const total = cart.reduce((sum,item) => sum + item.price * item.quantity, 0);
+      cartCount.textContent = quantity;
+      const oldMoney = document.getElementById("cartMoney");
+      if (oldMoney) oldMoney.remove();
+      if (quantity > 0) {
+        const moneyBadge = document.createElement("span");
+        moneyBadge.className = "cart-money"; moneyBadge.id = "cartMoney";
+        moneyBadge.textContent = "＄ " + money(total);
+        moneyBadge.title = "Ver detalle del carrito";
+        moneyBadge.addEventListener("click", () => setCartOpen(true));
+        cartTrigger.after(moneyBadge);
+      }
+      cartItems.replaceChildren();
+      const checkoutActions = document.getElementById("checkoutActions");
+      if (!cart.length) {
+        const empty = document.createElement("p"); empty.className = "cart-empty"; empty.textContent = "Todavía no agregaste productos."; cartItems.append(empty);
+        cartTotalRow.hidden = true;
+        checkoutActions.hidden = true;
+        document.getElementById("checkoutForm").hidden = true;
+      } else {
+        checkoutActions.hidden = false;
+        cart.forEach(item => {
+          const row = document.createElement("div"); row.className = "cart-item";
+          if (item.image_url) { const img = document.createElement("img"); img.src = item.image_url; img.alt = item.name; row.append(img); }
+          else { const placeholder = document.createElement("div"); placeholder.className = "cart-item-placeholder"; placeholder.textContent = "A"; row.append(placeholder); }
+          const details = document.createElement("div");
+          const name = document.createElement("p"); name.className = "cart-item-name"; name.textContent = item.name;
+          const price = document.createElement("p"); price.className = "cart-item-price"; price.textContent = money(item.price) + " c/u";
+          const controls = document.createElement("div"); controls.className = "cart-quantity";
+          const minus = document.createElement("button"); minus.type = "button"; minus.textContent = "−"; minus.setAttribute("aria-label","Quitar una unidad"); minus.addEventListener("click", () => changeCartQuantity(item.id,-1));
+          const qty = document.createElement("span"); qty.textContent = item.quantity;
+          const plus = document.createElement("button"); plus.type = "button"; plus.textContent = "+"; plus.setAttribute("aria-label","Agregar una unidad"); plus.addEventListener("click", () => changeCartQuantity(item.id,1));
+          controls.append(minus,qty,plus); details.append(name,price,controls); row.append(details);
+          const remove = document.createElement("button"); remove.type = "button"; remove.className = "cart-item-remove"; remove.textContent = "Quitar"; remove.addEventListener("click", () => { cart=cart.filter(entry => String(entry.id)!==String(item.id)); renderCart(); }); row.append(remove);
+          cartItems.append(row);
+        });
+        cartTotal.textContent = money(total); cartTotalRow.hidden = false;
+      }
+    }
+    function setCartOpen(open) {
+      cartPanel.hidden = !open; cartTrigger.setAttribute("aria-expanded",String(open));
+    }
+    cartTrigger.addEventListener("click", () => setCartOpen(cartPanel.hidden));
+    document.getElementById("cartClose").addEventListener("click", () => setCartOpen(false));
+    document.addEventListener("click", event => {
+      if (!cartPanel.hidden && !cartPanel.contains(event.target) && !cartTrigger.contains(event.target) && !document.getElementById("cartMoney")?.contains(event.target)) setCartOpen(false);
+    });
+    document.getElementById("checkoutStart").addEventListener("click", () => {
+      const form = document.getElementById("checkoutForm");
+      form.hidden = !form.hidden;
+      if (!form.hidden) document.getElementById("checkoutName").focus();
+    });
+    document.getElementById("checkoutForm").addEventListener("submit", event => {
+      event.preventDefault();
+      if (!cart.length) return;
+      const customerName = document.getElementById("checkoutName").value.trim();
+      if (!customerName) {
+        document.getElementById("checkoutName").focus();
+        return;
+      }
+      const total = cart.reduce((sum, item) => sum + item.price * item.quantity, 0);
+      const lines = cart.flatMap((item, index) => [
+        `${index + 1}. ${item.name}`,
+        `   Cantidad: ${item.quantity}`,
+        `   Precio unitario: ${money(item.price)}`,
+        `   Subtotal: ${money(item.price * item.quantity)}`,
+        ""
+      ]);
+      const message = [
+        "¡Hola AUREUS! Quiero finalizar este pedido:",
+        "",
+        `Nombre: ${customerName}`,
+        "",
+        "DETALLE DEL PEDIDO",
+        ...lines,
+        "",
+        `TOTAL: ${money(total)}`,
+        "",
+        "Quedo atento/a para coordinar y recibir asesoramiento. ¡Gracias!"
+      ].join("\n");
+      const checkoutUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+      window.open(checkoutUrl, "_blank", "noopener,noreferrer");
+    });
 
     function waLink(productName) {
       const message = productName
@@ -342,104 +1015,78 @@
         }
       };
       setText(".announcement", "announcement");
-      setText(".hero .eyebrow", "hero_eyebrow");
-      setText(".hero h1", "hero_title");
-      setText(".hero-copy", "hero_description");
-      setText(".manifesto h2", "manifesto_title");
-      setText(".manifesto p", "manifesto_description");
       setText("#contacto .eyebrow", "contact_eyebrow");
       setText("#contacto h2", "contact_title");
       setText("#contacto p", "contact_description");
     }
 
     function renderFilters() {
-      filters.replaceChildren();
-      const all = document.createElement("button");
-      all.className = "filter active";
-      all.dataset.filter = "todos";
-      all.textContent = "Todos";
-      filters.append(all);
-      categories.forEach(category => {
-        const button = document.createElement("button");
-        button.className = "filter";
-        button.dataset.filter = category.id;
-        button.textContent = category.name;
-        filters.append(button);
-      });
-      filters.querySelectorAll(".filter").forEach(button => {
-        button.addEventListener("click", () => {
-          filters.querySelectorAll(".filter").forEach(item => item.classList.remove("active"));
-          button.classList.add("active");
-          activeFilter = button.dataset.filter;
-          renderProducts();
-        });
-      });
+      // Las secciones se muestran como portadas visuales; no como filtros pequeños.
     }
 
-    function renderProducts() {
-      const query = searchInput.value.trim().toLocaleLowerCase("es");
-      const visible = products.filter(product => {
-        const category = categories.find(item => item.id === product.category_id);
-        const matchesText = [product.name, product.brand, product.description, category?.name]
-          .filter(Boolean).join(" ").toLocaleLowerCase("es").includes(query);
-        const matchesCategory = activeFilter === "todos" || product.category_id === activeFilter;
-        return product.available !== false && matchesText && matchesCategory;
+    function renderCategoryCards() {
+      const categoryGrid=document.getElementById("categoryGrid");
+      categoryGrid.replaceChildren();
+      const visibleCategories=categories;
+      visibleCategories.forEach(category=>{
+        const card=document.createElement("button");card.type="button";card.className="category-card";
+        if(category.image_url){const img=document.createElement("img");img.src=category.image_url;img.alt=category.name;img.loading="lazy";card.append(img);}
+        const copy=document.createElement("span");copy.className="category-card-copy";
+        const count=document.createElement("small");const n=products.filter(product=>String(product.category_id)===String(category.id)).length;count.textContent=`${n} ${n===1?"PRODUCTO":"PRODUCTOS"}`;
+        const title=document.createElement("strong");title.textContent=category.name;copy.append(count,title);card.append(copy);
+        card.setAttribute("aria-label",`Ver ${category.name}`);
+        card.addEventListener("click",(event)=>{event.preventDefault();openCategory(category.id);});categoryGrid.append(card);
       });
+      const uncategorized=products.filter(product=>!product.category_id);
+      if(uncategorized.length){const card=document.createElement("button");card.type="button";card.className="category-card";const copy=document.createElement("span");copy.className="category-card-copy";const count=document.createElement("small");count.textContent=`${uncategorized.length} ${uncategorized.length===1?"PRODUCTO":"PRODUCTOS"}`;const title=document.createElement("strong");title.textContent="Otras fragancias";copy.append(count,title);card.append(copy);card.addEventListener("click",()=>openCategory("uncategorized"));categoryGrid.append(card);}
+      categoryGrid.hidden=false;document.getElementById("categoryProductsView").hidden=true;
+    }
+    function openCategory(categoryId){
+      activeCategoryId=String(categoryId);const category=categories.find(item=>String(item.id)===String(categoryId));
+      document.getElementById("activeCategoryTitle").textContent=category?.name||(categoryId==="uncategorized"?"Otras fragancias":"Sección");
+      document.getElementById("categoryGrid").hidden=true;document.getElementById("categoryProductsView").hidden=false;
+      document.getElementById("backToCategories").hidden=false;
+      if(searchInput)searchInput.value="";
+      renderProducts();
+      document.getElementById("categoryProductsView").scrollTop=0;
+      window.scrollTo({top:0,behavior:"smooth"});
+    }
+    function backToCategories(){activeCategoryId=null;document.getElementById("categoryProductsView").hidden=true;document.getElementById("categoryGrid").hidden=false;document.getElementById("emptyState").style.display="none";if(searchInput)searchInput.value="";renderCategoryCards();window.scrollTo({top:document.getElementById("catalogo").offsetTop-80,behavior:"smooth"});}
+    document.getElementById("backToCategories").addEventListener("click",backToCategories);
 
+    function renderProducts() {
+      const query = searchInput ? searchInput.value.trim().toLocaleLowerCase("es") : "";
+      const grid=document.getElementById("productGrid");
+      const categoryGrid=document.getElementById("categoryGrid");
+      const categoryView=document.getElementById("categoryProductsView");
+      if(!activeCategoryId && !query){renderCategoryCards();return;}
+      if(!activeCategoryId && query){categoryGrid.hidden=true;categoryView.hidden=false;document.getElementById("activeCategoryTitle").textContent="Resultados de búsqueda";document.getElementById("backToCategories").hidden=false;}
+      const visible = products.filter(product => {
+        const category = categories.find(item => String(item.id) === String(product.category_id));
+        const matchesCategory = !activeCategoryId || (activeCategoryId==="uncategorized" ? !product.category_id : String(product.category_id)===String(activeCategoryId));
+        const matchesText = !query || [product.name, product.brand, product.description, category?.name].filter(Boolean).join(" ").toLocaleLowerCase("es").includes(query);
+        return product.available !== false && matchesCategory && matchesText;
+      });
       grid.replaceChildren();
       visible.forEach(product => {
-        const category = categories.find(item => item.id === product.category_id);
-        const card = document.createElement("article");
-        card.className = "product-card";
-        const visual = document.createElement("div");
-        visual.className = "product-visual";
-        if (product.image_url) {
-          const img = document.createElement("img");
-          img.src = product.image_url;
-          img.alt = product.name;
-          img.loading = "lazy";
-          img.style.cssText = "width:100%;height:100%;object-fit:contain;padding:18px;position:relative;z-index:1";
-          visual.append(img);
-        } else {
-          const bottle = document.createElement("div");
-          bottle.className = "bottle";
-          const label = document.createElement("span");
-          label.className = "bottle-label";
-          label.textContent = product.name;
-          bottle.append(label);
-          visual.append(bottle);
-        }
-
-        const info = document.createElement("div");
-        info.className = "product-info";
-        const brand = document.createElement("span");
-        brand.className = "product-category";
-        brand.textContent = product.brand || category?.name || "AUREUS";
-        const title = document.createElement("h3");
-        title.textContent = product.name;
-        const description = document.createElement("p");
-        description.textContent = product.description || "";
-        const bottom = document.createElement("div");
-        bottom.className = "product-bottom";
-        const price = document.createElement("span");
-        price.className = "price";
-        price.textContent = product.price !== null && product.price !== undefined
-          ? new Intl.NumberFormat("es-AR", { style: "currency", currency: "ARS", maximumFractionDigits: 0 }).format(product.price)
-          : "Consultar precio";
-        const ask = document.createElement("a");
-        ask.className = "ask-link";
-        ask.href = waLink(product.name);
-        ask.target = "_blank";
-        ask.rel = "noopener";
-        ask.textContent = "Consultar";
-        bottom.append(price, ask);
-        info.append(brand, title, description, bottom);
-        card.append(visual, info);
-        grid.append(card);
+        const category = categories.find(item => String(item.id) === String(product.category_id));
+        const card = document.createElement("article");card.className = "product-card";
+        const visual = document.createElement("div");visual.className = "product-visual";
+        if (product.image_url) {const img = document.createElement("img");img.src = product.image_url;img.alt = product.name;img.loading = "lazy";img.style.cssText = "width:100%;height:100%;object-fit:contain;padding:18px;position:relative;z-index:1";visual.append(img);}
+        else {const bottle = document.createElement("div");bottle.className = "bottle";const label = document.createElement("span");label.className = "bottle-label";label.textContent = product.name;bottle.append(label);visual.append(bottle);}
+        const info = document.createElement("div");info.className = "product-info";
+        const brand = document.createElement("span");brand.className = "product-category";brand.textContent = product.brand || "AUREUS";
+        const title = document.createElement("h3");title.textContent = product.name;
+        const description = document.createElement("p");description.textContent = product.description || "";
+        const bottom = document.createElement("div");bottom.className = "product-bottom";
+        const price = document.createElement("span");price.className = "price";const hasPrice = product.price !== null && product.price !== undefined && product.price !== "";price.textContent = hasPrice ? money(product.price) : "Precio a confirmar";
+        const add = document.createElement("button");add.className = "add-cart";add.type = "button";add.textContent = hasPrice ? "Agregar al carrito" : "Consultar";add.disabled = !hasPrice;
+        if (hasPrice) add.addEventListener("click", () => addToCart(product.id));else {add.disabled = false;add.addEventListener("click", () => window.open(waLink(product.name), "_blank", "noopener"));}
+        bottom.append(price, add);info.append(brand, title, description, bottom);card.append(visual, info);grid.append(card);
       });
-      emptyState.style.display = visible.length ? "none" : "block";
-      if (!visible.length && !products.length) emptyState.textContent = "Próximamente vas a encontrar nuestras fragancias.";
-      else emptyState.textContent = "No encontramos perfumes con esa búsqueda.";
+      const emptyState=document.getElementById("emptyState");
+      if(visible.length){emptyState.style.display="none";emptyState.replaceChildren();}
+      else {emptyState.style.display="block";emptyState.textContent=query?"No encontramos perfumes con esa búsqueda.":"Todavía no hay perfumes disponibles en esta sección.";}
     }
 
     async function loadStore() {
@@ -466,17 +1113,67 @@
       }
     }
 
-    searchInput.addEventListener("input", renderProducts);
+    if (searchInput) searchInput.addEventListener("input", () => { if(searchInput.value.trim()) activeCategoryId=null; renderProducts(); });
     const menuToggle = document.getElementById("menuToggle");
     const navLinks = document.getElementById("navLinks");
     menuToggle.addEventListener("click", () => {
       const open = navLinks.classList.toggle("open");
       menuToggle.setAttribute("aria-expanded", String(open));
     });
-    navLinks.querySelectorAll("a").forEach(link => link.addEventListener("click", () => {
-      navLinks.classList.remove("open");
-      menuToggle.setAttribute("aria-expanded", "false");
+    function navigateSmoothly(targetId) {
+      const target = document.getElementById(targetId);
+      if (!target) return;
+      const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const header = document.querySelector("header");
+      const headerOffset = header ? header.getBoundingClientRect().height : 0;
+      const startY = window.scrollY;
+      const destinationY = Math.max(0, target.getBoundingClientRect().top + startY - headerOffset - 12);
+      const distance = destinationY - startY;
+      target.classList.remove("section-arrive");
+      if (reduceMotion || Math.abs(distance) < 8) {
+        window.scrollTo(0, destinationY);
+        target.classList.add("section-arrive");
+        window.setTimeout(() => target.classList.remove("section-arrive"), 1200);
+        return;
+      }
+      document.body.classList.add("is-navigating");
+      const duration = Math.min(1750, Math.max(1050, Math.abs(distance) * 0.72));
+      const startTime = performance.now();
+      const easeInOut = t => t < .5 ? 4*t*t*t : 1 - Math.pow(-2*t + 2, 3)/2;
+      function step(now) {
+        const progress = Math.min(1, (now - startTime) / duration);
+        window.scrollTo(0, startY + distance * easeInOut(progress));
+        if (progress < 1) {
+          requestAnimationFrame(step);
+        } else {
+          window.scrollTo(0, destinationY);
+          document.body.classList.remove("is-navigating");
+          void target.offsetWidth;
+          target.classList.add("section-arrive");
+          window.setTimeout(() => target.classList.remove("section-arrive"), 1250);
+        }
+      }
+      requestAnimationFrame(step);
+    }
+    document.querySelectorAll('a[href^="#"]').forEach(link => link.addEventListener("click", event => {
+      const targetId = link.getAttribute("href").slice(1);
+      if (!targetId) return;
+      event.preventDefault();
+      navigateSmoothly(targetId);
+      if (navLinks) navLinks.classList.remove("open");
+      if (menuToggle) menuToggle.setAttribute("aria-expanded", "false");
     }));
+    const heroSection = document.getElementById("inicio");
+    const aboutToggle = document.getElementById("aboutToggle");
+    const heroAbout = document.getElementById("heroAbout");
+    function setAboutOpen(open) {
+      heroSection.classList.toggle("about-open", open);
+      aboutToggle.setAttribute("aria-expanded", String(open));
+      heroAbout.setAttribute("aria-hidden", String(!open));
+    }
+    aboutToggle.addEventListener("click", () => setAboutOpen(true));
+    document.getElementById("aboutBack").addEventListener("click", () => setAboutOpen(false));
+
     document.getElementById("year").textContent = new Date().getFullYear();
     loadStore();
   </script>
