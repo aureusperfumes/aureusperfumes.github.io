@@ -20,7 +20,9 @@
     .btn{border:1px solid var(--gold);background:var(--gold);color:#17130d;padding:11px 17px;font-size:12px;font-weight:700}.btn:hover{background:var(--gold2)}.btn.secondary{background:transparent;color:var(--gold2)}.btn.danger{border-color:#74413c;background:transparent;color:#e19a91}.btn.small{padding:7px 10px;font-size:11px}.actions{display:flex;gap:9px;flex-wrap:wrap}.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:22px 0}.tab{border:1px solid var(--line);background:transparent;color:#c9c2b6;padding:10px 15px;font-size:12px}.tab.active{background:var(--gold);border-color:var(--gold);color:#17130d}
     .grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.wide{grid-column:1/-1}.hidden{display:none!important}.table-wrap{overflow:auto}table{width:100%;border-collapse:collapse;min-width:600px}th,td{text-align:left;padding:12px 10px;border-bottom:1px solid var(--line);font-size:12px}th{color:var(--gold2);font-weight:600}td{color:#ddd7cc}.thumb{width:42px;height:48px;object-fit:contain;background:#202020}.status{font-size:12px;margin:12px 0;color:var(--muted)}.status.error{color:#e19a91}.status.ok{color:var(--green)}.hint{font-size:11px;color:var(--muted)}.top-right{display:flex;align-items:center;gap:12px}.filebox{border:1px dashed rgba(196,168,120,.4);padding:14px;background:#0d0d0d}.preview{max-width:110px;max-height:130px;object-fit:contain;display:block;margin-top:10px}
     @media(max-width:700px){.grid{grid-template-columns:1fr}.heading{display:block}.panel{padding:17px}.top{min-height:68px}.top-right .muted{display:none}}
-  </style>
+  
+.gallery-admin-list{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}.gallery-admin-item{position:relative;width:86px;height:100px;border:1px solid var(--line);background:#171717;padding:5px}.gallery-admin-item img{width:100%;height:100%;object-fit:contain}.gallery-admin-item button{position:absolute;right:-7px;top:-7px;border:0;border-radius:50%;width:23px;height:23px;background:#8f3932;color:white;font-weight:700;cursor:pointer}.gallery-admin-item small{display:block;color:var(--muted);font-size:9px;text-align:center}
+</style>
 </head>
 <body>
 <header><div class="wrap top"><div class="brand"><span class="mark"><span>A</span></span><span>AUREUS</span></div><div class="top-right"><span class="muted" id="userEmail"></span><button class="btn secondary small hidden" id="logoutBtn">Cerrar sesión</button></div></div></header>
@@ -54,7 +56,8 @@
             <div class="field"><label for="productCategory">Categoría</label><select id="productCategory"><option value="">Sin categoría</option></select></div>
             <div class="field wide"><label for="productDescription">Descripción</label><textarea id="productDescription" maxlength="500" placeholder="Contá brevemente cómo es la fragancia."></textarea></div>
             <div class="field"><label for="productAvailable">Disponibilidad</label><select id="productAvailable"><option value="true">Disponible</option><option value="false">No disponible / oculto</option></select></div>
-            <div class="field"><label for="productImage">Fotografía</label><div class="filebox"><input id="productImage" type="file" accept="image/jpeg,image/png,image/webp"><p class="hint">JPG, PNG o WEBP. Máximo 5 MB.</p><img id="imagePreview" class="preview hidden" alt="Vista previa de la imagen"></div></div>
+            <div class="field"><label for="productVolume">Contenido (ml)</label><input id="productVolume" type="number" min="1" max="10000" step="1" placeholder="Ej. 125"></div>
+            <div class="field wide"><label for="productImages">Fotos del perfume</label><div class="filebox"><input id="productImages" type="file" accept="image/jpeg,image/png,image/webp" multiple><p class="hint">Podés cargar varias fotos (frente, dorso, detalles). JPG, PNG o WEBP. Máximo 5 MB por foto.</p><div id="galleryAdminList" class="gallery-admin-list"></div></div></div>
           </div>
           <div class="actions"><button class="btn" type="submit" id="saveProductBtn">Guardar perfume</button><button class="btn secondary hidden" type="button" id="cancelEditBtn">Cancelar edición</button></div>
           <p class="status" id="productStatus" aria-live="polite"></p>
@@ -80,6 +83,8 @@
   const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
   const $ = id => document.getElementById(id);
   let currentUser = null, products = [], categories = [];
+  let galleryDraft = [];
+  function renderGalleryDraft(){const box=$("galleryAdminList");box.replaceChildren();galleryDraft.forEach((item,index)=>{const wrap=document.createElement("div");wrap.className="gallery-admin-item";const img=document.createElement("img");img.src=item.url||URL.createObjectURL(item.file);img.alt=`Foto ${index+1}`;const remove=document.createElement("button");remove.type="button";remove.textContent="×";remove.setAttribute("aria-label","Quitar foto");remove.addEventListener("click",()=>{galleryDraft.splice(index,1);renderGalleryDraft();});const label=document.createElement("small");label.textContent=index===0?"Principal":`Foto ${index+1}`;wrap.append(img,remove,label);box.append(wrap);});}
   const contentDefinitions = [
     ["announcement","Franja superior"],["hero_eyebrow","Texto pequeño del inicio"],["hero_title","Título principal"],
     ["hero_description","Descripción del inicio"],["manifesto_title","Título de la sección AUREUS"],
@@ -157,57 +162,58 @@
     });
   }
   function resetProductForm(){
-    $("productForm").reset();$("productId").value="";$("existingImage").value="";$("imagePreview").src="";$("imagePreview").classList.add("hidden");
+    $("productForm").reset();$("productId").value="";$("existingImage").value="";galleryDraft=[];renderGalleryDraft();
     $("productFormTitle").textContent="Agregar perfume";$("saveProductBtn").textContent="Guardar perfume";$("cancelEditBtn").classList.add("hidden");status("productStatus","");
   }
   function editProduct(p){
     $("productId").value=p.id;$("existingImage").value=p.image_url||"";$("productName").value=p.name;$("productBrand").value=p.brand||"";
     $("productPrice").value=p.price??"";$("productCategory").value=p.category_id||"";$("productDescription").value=p.description||"";
-    $("productAvailable").value=String(p.available!==false);$("productImage").value="";
-    if(p.image_url){$("imagePreview").src=p.image_url;$("imagePreview").classList.remove("hidden");}else $("imagePreview").classList.add("hidden");
+    $("productAvailable").value=String(p.available!==false);$("productVolume").value=p.volume_ml??"";$("productImages").value="";
+    const urls=Array.isArray(p.gallery_urls)&&p.gallery_urls.length?p.gallery_urls:(p.image_url?[p.image_url]:[]);galleryDraft=urls.map(url=>({url,original:true}));renderGalleryDraft();
     $("productFormTitle").textContent="Editar perfume";$("saveProductBtn").textContent="Guardar cambios";$("cancelEditBtn").classList.remove("hidden");
     window.scrollTo({top:0,behavior:"smooth"});
   }
   $("cancelEditBtn").addEventListener("click",resetProductForm);
-  $("productImage").addEventListener("change",()=>{
-    const file=$("productImage").files[0];if(!file)return;
-    if(file.size>5*1024*1024){status("productStatus","La imagen supera los 5 MB.","error");$("productImage").value="";return;}
-    $("imagePreview").src=URL.createObjectURL(file);$("imagePreview").classList.remove("hidden");
+  $("productImages").addEventListener("change",()=>{
+    const files=[...$("productImages").files];
+    for(const file of files){if(file.size>5*1024*1024){status("productStatus",`La imagen ${file.name} supera los 5 MB.` ,"error");continue;}galleryDraft.push({file});}
+    renderGalleryDraft();$("productImages").value="";
   });
   $("productForm").addEventListener("submit",async e=>{
-    e.preventDefault();const btn=$("saveProductBtn");btn.disabled=true;status("productStatus","Guardando perfume...");
-    let imageUrl=$("existingImage").value;let oldImage=imageUrl;
+    e.preventDefault();const btn=$("saveProductBtn");btn.disabled=true;status("productStatus","Guardando perfume y fotografías...");
+    const uploadedPaths=[];
     try{
-      const file=$("productImage").files[0];
-      if(file){
-        const safeName=slugify(file.name.replace(/\.[^.]+$/,""))||"imagen";
-        const path=`${crypto.randomUUID()}-${safeName}.${file.name.split(".").pop().toLowerCase()}`;
-        const {error:uploadError}=await supabaseClient.storage.from("perfumes").upload(path,file,{contentType:file.type,upsert:false});
-        if(uploadError)throw uploadError;
-        imageUrl=supabaseClient.storage.from("perfumes").getPublicUrl(path).data.publicUrl;
+      const finalUrls=[];
+      for(const item of galleryDraft){
+        if(item.url){finalUrls.push(item.url);continue;}
+        const file=item.file;const safeName=slugify(file.name.replace(/\.[^.]+$/,""))||"imagen";const ext=file.name.split(".").pop().toLowerCase();
+        const path=`${crypto.randomUUID()}-${safeName}.${ext}`;
+        const {error:uploadError}=await supabaseClient.storage.from("perfumes").upload(path,file,{contentType:file.type,upsert:false});if(uploadError)throw uploadError;
+        uploadedPaths.push(path);finalUrls.push(supabaseClient.storage.from("perfumes").getPublicUrl(path).data.publicUrl);
       }
+      const oldUrls=products.find(p=>String(p.id)===String($("productId").value));
+      const oldGallery=oldUrls?(Array.isArray(oldUrls.gallery_urls)&&oldUrls.gallery_urls.length?oldUrls.gallery_urls:(oldUrls.image_url?[oldUrls.image_url]:[])):[];
       const payload={
         name:$("productName").value.trim(),brand:$("productBrand").value.trim()||null,
         description:$("productDescription").value.trim()||null,
         price:$("productPrice").value===""?null:Number($("productPrice").value),
-        category_id:$("productCategory").value||null,image_url:imageUrl||null,
+        category_id:$("productCategory").value||null,image_url:finalUrls[0]||null,
+        gallery_urls:finalUrls,volume_ml:$("productVolume").value===""?null:Number($("productVolume").value),
         available:$("productAvailable").value==="true",updated_at:new Date().toISOString()
       };
       const id=$("productId").value;
-      const result=id
-        ? await supabaseClient.from("products").update(payload).eq("id",id)
-        : await supabaseClient.from("products").insert(payload);
+      const result=id?await supabaseClient.from("products").update(payload).eq("id",id):await supabaseClient.from("products").insert(payload);
       if(result.error)throw result.error;
-      if(file&&oldImage){const oldPath=imageObjectPath(oldImage);if(oldPath)await supabaseClient.storage.from("perfumes").remove([oldPath]);}
+      const removed=oldGallery.filter(url=>!finalUrls.includes(url));for(const url of removed){const path=imageObjectPath(url);if(path)await supabaseClient.storage.from("perfumes").remove([path]);}
       await loadProducts();resetProductForm();status("productStatus","Perfume guardado correctamente.","ok");
-    }catch(err){console.error(err);status("productStatus",err.message||"No se pudo guardar el perfume.","error");}
+    }catch(err){console.error(err);if(uploadedPaths.length)await supabaseClient.storage.from("perfumes").remove(uploadedPaths);status("productStatus",err.message||"No se pudo guardar el perfume.","error");}
     finally{btn.disabled=false;}
   });
   async function deleteProduct(p){
     if(!confirm(`¿Eliminar "${p.name}"? Esta acción no se puede deshacer.`))return;
     const {error}=await supabaseClient.from("products").delete().eq("id",p.id);
     if(error){alert("No se pudo eliminar: "+error.message);return;}
-    const path=imageObjectPath(p.image_url);if(path)await supabaseClient.storage.from("perfumes").remove([path]);
+    const urls=Array.isArray(p.gallery_urls)&&p.gallery_urls.length?p.gallery_urls:(p.image_url?[p.image_url]:[]);const paths=urls.map(imageObjectPath).filter(Boolean);if(paths.length)await supabaseClient.storage.from("perfumes").remove(paths);
     await loadProducts();
   }
 
