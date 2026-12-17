@@ -271,77 +271,15 @@
         </div>
 
         <div class="toolbar">
-          <div class="filters" aria-label="Filtrar perfumes">
+          <div class="filters" id="categoryFilters" aria-label="Filtrar perfumes">
             <button class="filter active" data-filter="todos">Todos</button>
-            <button class="filter" data-filter="fresco">Frescos</button>
-            <button class="filter" data-filter="intenso">Intensos</button>
-            <button class="filter" data-filter="dulce">Dulces</button>
           </div>
           <input class="search" id="searchInput" type="search" placeholder="Buscar un perfume..." aria-label="Buscar un perfume">
         </div>
 
-        <div class="product-grid" id="productGrid">
-          <article class="product-card" data-name="le male elixir jean paul gaultier" data-tags="intenso dulce">
-            <div class="product-visual"><div class="bottle"><span class="bottle-label">LE MALE<br>ELIXIR</span></div></div>
-            <div class="product-info">
-              <span class="product-category">Jean Paul Gaultier</span>
-              <h3>Le Male Elixir</h3>
-              <p>Intenso · Dulce · Envolvente</p>
-              <div class="product-bottom"><span class="price">Consultar precio</span><a class="ask-link whatsapp-link" href="#">Consultar</a></div>
-            </div>
-          </article>
-
-          <article class="product-card" data-name="le male le parfum jean paul gaultier" data-tags="intenso">
-            <div class="product-visual"><div class="bottle" style="background:linear-gradient(110deg,rgba(255,255,255,.18),transparent 40%,rgba(0,0,0,.3)),#252a31"><span class="bottle-label">LE MALE<br>LE PARFUM</span></div></div>
-            <div class="product-info">
-              <span class="product-category">Jean Paul Gaultier</span>
-              <h3>Le Male Le Parfum</h3>
-              <p>Elegante · Especiado · Profundo</p>
-              <div class="product-bottom"><span class="price">Consultar precio</span><a class="ask-link whatsapp-link" href="#">Consultar</a></div>
-            </div>
-          </article>
-
-          <article class="product-card" data-name="le beau le parfum jean paul gaultier" data-tags="dulce fresco">
-            <div class="product-visual"><div class="bottle" style="background:linear-gradient(110deg,rgba(255,255,255,.18),transparent 40%,rgba(0,0,0,.3)),#29463d"><span class="bottle-label">LE BEAU<br>LE PARFUM</span></div></div>
-            <div class="product-info">
-              <span class="product-category">Jean Paul Gaultier</span>
-              <h3>Le Beau Le Parfum</h3>
-              <p>Fresco · Tropical · Dulce</p>
-              <div class="product-bottom"><span class="price">Consultar precio</span><a class="ask-link whatsapp-link" href="#">Consultar</a></div>
-            </div>
-          </article>
-
-          <article class="product-card" data-name="erba pura xerjoff" data-tags="dulce fresco">
-            <div class="product-visual"><div class="bottle" style="background:linear-gradient(110deg,rgba(255,255,255,.2),transparent 40%,rgba(0,0,0,.3)),#8a7446"><span class="bottle-label">ERBA<br>PURA</span></div></div>
-            <div class="product-info">
-              <span class="product-category">Xerjoff</span>
-              <h3>Erba Pura</h3>
-              <p>Frutal · Vibrante · Envolvente</p>
-              <div class="product-bottom"><span class="price">Consultar precio</span><a class="ask-link whatsapp-link" href="#">Consultar</a></div>
-            </div>
-          </article>
-
-          <article class="product-card" data-name="asad lattafa" data-tags="intenso dulce">
-            <div class="product-visual"><div class="bottle" style="background:linear-gradient(110deg,rgba(255,255,255,.17),transparent 40%,rgba(0,0,0,.3)),#252321"><span class="bottle-label">ASAD</span></div></div>
-            <div class="product-info">
-              <span class="product-category">Lattafa</span>
-              <h3>Asad</h3>
-              <p>Cálido · Especiado · Intenso</p>
-              <div class="product-bottom"><span class="price">Consultar precio</span><a class="ask-link whatsapp-link" href="#">Consultar</a></div>
-            </div>
-          </article>
-
-          <article class="product-card" data-name="odyssey homme armaf" data-tags="fresco intenso">
-            <div class="product-visual"><div class="bottle" style="background:linear-gradient(110deg,rgba(255,255,255,.17),transparent 40%,rgba(0,0,0,.3)),#343a3b"><span class="bottle-label">ODYSSEY<br>HOMME</span></div></div>
-            <div class="product-info">
-              <span class="product-category">Armaf</span>
-              <h3>Odyssey Homme</h3>
-              <p>Amaderado · Aromático · Versátil</p>
-              <div class="product-bottom"><span class="price">Consultar precio</span><a class="ask-link whatsapp-link" href="#">Consultar</a></div>
-            </div>
-          </article>
-        </div>
+        <div class="product-grid" id="productGrid"></div>
         <p class="empty" id="emptyState">No encontramos perfumes con esa búsqueda.</p>
+        <p class="empty" id="loadingState" style="display:block">Cargando catálogo...</p>
       </div>
     </section>
 
@@ -358,7 +296,7 @@
           <h2>Encontramos tu próximo perfume.</h2>
           <p>Contanos qué aromas te gustan y te ayudamos a elegir.</p>
         </div>
-        <a class="button whatsapp-link" href="#">Hablar con AUREUS</a>
+        <a class="button" href="https://wa.me/5493424364821?text=Hola%20AUREUS%2C%20quiero%20asesoramiento%20para%20elegir%20un%20perfume." target="_blank" rel="noopener">Hablar con AUREUS</a>
       </div>
     </section>
   </main>
@@ -371,53 +309,164 @@
     </div>
   </footer>
 
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.1/dist/umd/supabase.js"></script>
   <script>
-    // CONFIGURACIÓN: reemplazá este texto por tu número con código de país, sin +, espacios ni guiones.
-    // Ejemplo de formato argentino: 549342XXXXXXXX
-    const WHATSAPP_NUMBER = "REEMPLAZAR_CON_TU_NUMERO";
+    // La publishable key es apta para el navegador. Nunca agregues una Secret key aquí.
+    const SUPABASE_URL = "https://zutsifmgqxgyijudvumu.supabase.co";
+    const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_D1mYNBUydpSQA9qjD9lnUw_6p0inozF";
+    const WHATSAPP_NUMBER = "5493424364821";
+    const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
 
-    document.querySelectorAll(".whatsapp-link").forEach(link => {
-      link.addEventListener("click", event => {
-        event.preventDefault();
-        if (!/^\d{10,15}$/.test(WHATSAPP_NUMBER)) {
-          alert("Antes de publicar, agregá tu número de WhatsApp en el archivo index.html.");
-          return;
-        }
-        const message = encodeURIComponent("¡Hola! Vi el catálogo de AUREUS y quiero consultar por un perfume.");
-        window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${message}`, "_blank", "noopener");
-      });
-    });
-
+    const grid = document.getElementById("productGrid");
     const searchInput = document.getElementById("searchInput");
-    const cards = [...document.querySelectorAll(".product-card")];
-    const filterButtons = [...document.querySelectorAll(".filter")];
+    const filters = document.getElementById("categoryFilters");
     const emptyState = document.getElementById("emptyState");
+    const loadingState = document.getElementById("loadingState");
+    let products = [];
+    let categories = [];
     let activeFilter = "todos";
 
-    function updateProducts() {
-      const query = searchInput.value.trim().toLocaleLowerCase("es");
-      let visible = 0;
-      cards.forEach(card => {
-        const matchesText = card.dataset.name.includes(query);
-        const tags = card.dataset.tags.split(" ");
-        const matchesFilter = activeFilter === "todos" || tags.includes(activeFilter);
-        const show = matchesText && matchesFilter;
-        card.style.display = show ? "" : "none";
-        if (show) visible++;
-      });
-      emptyState.style.display = visible ? "none" : "block";
+    function waLink(productName) {
+      const message = productName
+        ? `¡Hola! Vi ${productName} en el catálogo de AUREUS y quiero consultar.`
+        : "¡Hola! Vi el catálogo de AUREUS y quiero consultar por un perfume.";
+      return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
     }
 
-    searchInput.addEventListener("input", updateProducts);
-    filterButtons.forEach(button => {
-      button.addEventListener("click", () => {
-        filterButtons.forEach(item => item.classList.remove("active"));
-        button.classList.add("active");
-        activeFilter = button.dataset.filter;
-        updateProducts();
-      });
-    });
+    function applySiteContent(rows) {
+      const content = Object.fromEntries((rows || []).map(row => [row.content_key, row.content_value || ""]));
+      const setText = (selector, key) => {
+        if (content[key]) {
+          const node = document.querySelector(selector);
+          if (node) node.textContent = content[key];
+        }
+      };
+      setText(".announcement", "announcement");
+      setText(".hero .eyebrow", "hero_eyebrow");
+      setText(".hero h1", "hero_title");
+      setText(".hero-copy", "hero_description");
+      setText(".manifesto h2", "manifesto_title");
+      setText(".manifesto p", "manifesto_description");
+      setText("#contacto .eyebrow", "contact_eyebrow");
+      setText("#contacto h2", "contact_title");
+      setText("#contacto p", "contact_description");
+    }
 
+    function renderFilters() {
+      filters.replaceChildren();
+      const all = document.createElement("button");
+      all.className = "filter active";
+      all.dataset.filter = "todos";
+      all.textContent = "Todos";
+      filters.append(all);
+      categories.forEach(category => {
+        const button = document.createElement("button");
+        button.className = "filter";
+        button.dataset.filter = category.id;
+        button.textContent = category.name;
+        filters.append(button);
+      });
+      filters.querySelectorAll(".filter").forEach(button => {
+        button.addEventListener("click", () => {
+          filters.querySelectorAll(".filter").forEach(item => item.classList.remove("active"));
+          button.classList.add("active");
+          activeFilter = button.dataset.filter;
+          renderProducts();
+        });
+      });
+    }
+
+    function renderProducts() {
+      const query = searchInput.value.trim().toLocaleLowerCase("es");
+      const visible = products.filter(product => {
+        const category = categories.find(item => item.id === product.category_id);
+        const matchesText = [product.name, product.brand, product.description, category?.name]
+          .filter(Boolean).join(" ").toLocaleLowerCase("es").includes(query);
+        const matchesCategory = activeFilter === "todos" || product.category_id === activeFilter;
+        return product.available !== false && matchesText && matchesCategory;
+      });
+
+      grid.replaceChildren();
+      visible.forEach(product => {
+        const category = categories.find(item => item.id === product.category_id);
+        const card = document.createElement("article");
+        card.className = "product-card";
+        const visual = document.createElement("div");
+        visual.className = "product-visual";
+        if (product.image_url) {
+          const img = document.createElement("img");
+          img.src = product.image_url;
+          img.alt = product.name;
+          img.loading = "lazy";
+          img.style.cssText = "width:100%;height:100%;object-fit:contain;padding:18px;position:relative;z-index:1";
+          visual.append(img);
+        } else {
+          const bottle = document.createElement("div");
+          bottle.className = "bottle";
+          const label = document.createElement("span");
+          label.className = "bottle-label";
+          label.textContent = product.name;
+          bottle.append(label);
+          visual.append(bottle);
+        }
+
+        const info = document.createElement("div");
+        info.className = "product-info";
+        const brand = document.createElement("span");
+        brand.className = "product-category";
+        brand.textContent = product.brand || category?.name || "AUREUS";
+        const title = document.createElement("h3");
+        title.textContent = product.name;
+        const description = document.createElement("p");
+        description.textContent = product.description || "";
+        const bottom = document.createElement("div");
+        bottom.className = "product-bottom";
+        const price = document.createElement("span");
+        price.className = "price";
+        price.textContent = product.price !== null && product.price !== undefined
+          ? new Intl.NumberFormat("es-AR", { style: "currency", currency: "ARS", maximumFractionDigits: 0 }).format(product.price)
+          : "Consultar precio";
+        const ask = document.createElement("a");
+        ask.className = "ask-link";
+        ask.href = waLink(product.name);
+        ask.target = "_blank";
+        ask.rel = "noopener";
+        ask.textContent = "Consultar";
+        bottom.append(price, ask);
+        info.append(brand, title, description, bottom);
+        card.append(visual, info);
+        grid.append(card);
+      });
+      emptyState.style.display = visible.length ? "none" : "block";
+      if (!visible.length && !products.length) emptyState.textContent = "Próximamente vas a encontrar nuestras fragancias.";
+      else emptyState.textContent = "No encontramos perfumes con esa búsqueda.";
+    }
+
+    async function loadStore() {
+      try {
+        const [categoryResult, productResult, contentResult] = await Promise.all([
+          db.from("categories").select("*").order("name"),
+          db.from("products").select("*").eq("available", true).order("created_at", { ascending: false }),
+          db.from("site_content").select("*")
+        ]);
+        if (categoryResult.error) throw categoryResult.error;
+        if (productResult.error) throw productResult.error;
+        if (contentResult.error) throw contentResult.error;
+        categories = categoryResult.data || [];
+        products = productResult.data || [];
+        applySiteContent(contentResult.data || []);
+        renderFilters();
+        renderProducts();
+      } catch (error) {
+        console.error("Error cargando AUREUS:", error);
+        emptyState.textContent = "No pudimos cargar el catálogo. Volvé a intentarlo en unos minutos.";
+        emptyState.style.display = "block";
+      } finally {
+        loadingState.style.display = "none";
+      }
+    }
+
+    searchInput.addEventListener("input", renderProducts);
     const menuToggle = document.getElementById("menuToggle");
     const navLinks = document.getElementById("navLinks");
     menuToggle.addEventListener("click", () => {
@@ -429,6 +478,7 @@
       menuToggle.setAttribute("aria-expanded", "false");
     }));
     document.getElementById("year").textContent = new Date().getFullYear();
+    loadStore();
   </script>
 </body>
 </html>
