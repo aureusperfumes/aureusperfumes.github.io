@@ -68,12 +68,12 @@
     .brand-mark {
       width: 35px; height: 35px; display: grid; place-items: center;
       color: var(--gold-light); border: 1px solid rgba(196,168,120,.55);
-      font: 500 20px/1 'Manrope', sans-serif;
+      font: 500 20px/1 'DM Sans', sans-serif;
       transform: rotate(45deg);
     }
     .brand-mark span { transform: rotate(-45deg); }
     .brand-name {
-      font: 700 17px/1 'Manrope', sans-serif;
+      font: 700 17px/1 'DM Sans', sans-serif;
       letter-spacing: .27em;
     }
     .nav-links { display: flex; align-items: center; gap: 34px; color: #d0cbc1; font-size: 13px; }
@@ -101,7 +101,7 @@
     }
     .hero::after {
       content: "A"; position: absolute; right: 9%; top: 50%; transform: translateY(-54%);
-      font: 800 clamp(260px, 42vw, 560px)/.8 'Manrope', sans-serif;
+      font: 800 clamp(260px, 42vw, 560px)/.8 'DM Sans', sans-serif;
       color: rgba(196,168,120,.045); pointer-events: none;
     }
     .hero-content { position: relative; z-index: 1; max-width: 650px; padding: 100px 0 112px; }
@@ -118,7 +118,7 @@
     h1, h2, h3, p { margin-top: 0; }
     h1 {
       margin: 22px 0 20px; max-width: 640px;
-      font: 500 clamp(43px, 6.4vw, 76px)/1.08 'Manrope', sans-serif;
+      font: 500 clamp(43px, 6.4vw, 76px)/1.08 'DM Sans', sans-serif;
       letter-spacing: -.055em;
     }
     h1 em { color: var(--gold-light); font-style: normal; }
@@ -133,11 +133,11 @@
     }
     .trust-item { padding: 25px 22px; text-align: center; color: #c9c2b6; font-size: 12px; }
     .trust-item + .trust-item { border-left: 1px solid var(--line); }
-    .trust-item strong { display: block; color: var(--gold-light); font: 600 11px 'Manrope', sans-serif; letter-spacing: .12em; text-transform: uppercase; margin-bottom: 5px; }
+    .trust-item strong { display: block; color: var(--gold-light); font: 600 11px 'DM Sans', sans-serif; letter-spacing: .12em; text-transform: uppercase; margin-bottom: 5px; }
 
     section { padding: 100px 0; }
     .section-head { display: flex; justify-content: space-between; align-items: end; gap: 25px; margin-bottom: 38px; }
-    h2 { font: 500 clamp(30px,4vw,43px)/1.15 'Manrope',sans-serif; letter-spacing: -.04em; margin: 12px 0 0; }
+    h2 { font: 500 clamp(30px,4vw,43px)/1.15 'DM Sans',sans-serif; letter-spacing: -.04em; margin: 12px 0 0; }
     .section-note { max-width: 330px; color: var(--muted); font-size: 13px; margin: 0; }
     .catalog-help {
       display:flex; align-items:center; justify-content:space-between; gap:20px;
@@ -164,7 +164,7 @@
     .search:focus { border-color:var(--gold); box-shadow:0 0 0 3px rgba(196,168,120,.09); }
     .empty { display:none; color:var(--muted); padding:26px 0; text-align:center; grid-column:1/-1; }
     .empty-help { max-width:700px; margin:10px auto 0; padding:24px; border:1px solid rgba(196,168,120,.3); border-radius:16px; background:linear-gradient(135deg,rgba(196,168,120,.09),rgba(44,33,28,.42)); }
-    .empty-help h3 { color:#e8ddca; font:500 22px/1.2 Georgia,serif; margin:0 0 9px; }
+    .empty-help h3 { color:#e8ddca; font:500 22px/1.2 'Cormorant Garamond',serif; margin:0 0 9px; }
     .empty-help p { color:#d8cbb9; line-height:1.65; margin:0 auto 17px; max-width:560px; }
     .empty-help .button { display:inline-flex; align-items:center; justify-content:center; gap:9px; }
     .empty-help .whatsapp-icon { width:19px; height:19px; fill:currentColor; }
@@ -176,9 +176,9 @@
     .category-card::after { content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(10,9,8,.05) 15%,rgba(10,9,8,.82) 100%); }
     .category-card-copy { position:absolute;left:24px;right:24px;bottom:22px; }
     .category-card-copy small { display:block;color:#dfc99f;font-size:10px;letter-spacing:.2em;text-transform:uppercase;margin-bottom:8px; }
-    .category-card-copy strong { display:block;font:600 30px/1.05 'Cormorant Garamond',Georgia,serif; }
+    .category-card-copy strong { display:block;font:600 30px/1.05 'Cormorant Garamond','Cormorant Garamond',serif; }
     .catalog-subhead {display:flex;align-items:center;justify-content:space-between;gap:16px;margin:4px 0 22px;}
-    .catalog-subhead h3 {font:600 30px 'Cormorant Garamond',Georgia,serif;margin:0;color:#eee5d8;}
+    .catalog-subhead h3 {font:600 30px 'Cormorant Garamond','Cormorant Garamond',serif;margin:0;color:#eee5d8;}
     .catalog-back {border:1px solid rgba(196,168,120,.42);border-radius:999px;background:transparent;color:#dfc99f;padding:10px 16px;font-size:12px;}
     .catalog-back:hover {background:rgba(196,168,120,.1);}
     #categoryProductsView:not([hidden]) { position:relative; inset:auto; z-index:1; display:block; overflow:visible; overscroll-behavior:auto; background:var(--bg); padding:clamp(28px,5vw,64px) 0 70px; animation:categoryPageIn .42s cubic-bezier(.2,.7,.2,1) both; }
@@ -210,10 +210,10 @@
     }
     .bottle::before { content:""; position:absolute; top:-19px; width:31px; height:20px; background:linear-gradient(90deg,#5a4d39,#b39a6e,#4b4030); border-radius:4px 4px 1px 1px; }
     .bottle::after { content:""; position:absolute; inset:9px; border:1px solid rgba(255,255,255,.08); border-radius:9px; }
-    .bottle-label { z-index:1; color:#e5d7bc; font:600 8px/1.5 'Manrope',sans-serif; letter-spacing:.1em; text-align:center; padding:5px; }
+    .bottle-label { z-index:1; color:#e5d7bc; font:600 8px/1.5 'DM Sans',sans-serif; letter-spacing:.1em; text-align:center; padding:5px; }
     .product-info { padding: 19px 19px 20px; }
     .product-category { color: var(--gold); font-size: 9px; letter-spacing: .16em; text-transform: uppercase; font-weight: 700; }
-    .product-info h3 { font: 600 16px 'Manrope',sans-serif; margin: 7px 0 5px; }
+    .product-info h3 { font: 600 16px 'DM Sans',sans-serif; margin: 7px 0 5px; }
     .product-info p { color: var(--muted); font-size: 11px; margin-bottom: 17px; }
     .product-bottom { display: flex; align-items: center; justify-content: space-between; gap: 10px; border-top: 1px solid var(--line); padding-top: 14px; }
     .price { color: #e9dfcd; font-size: 12px; }
@@ -230,7 +230,7 @@
     .contact p { color: var(--muted); font-size: 14px; margin: 12px 0 0; }
     footer { border-top: 1px solid var(--line); padding: 28px 0; color: #817c73; font-size: 11px; }
     .footer-inner { display:flex; justify-content:space-between; gap:20px; align-items:center; }
-    .footer-brand { color:#ded5c6; letter-spacing:.22em; font:700 12px 'Manrope',sans-serif; }
+    .footer-brand { color:#ded5c6; letter-spacing:.22em; font:700 12px 'DM Sans',sans-serif; }
 
     @media (max-width: 800px) {
       .nav-links { gap: 18px; }
@@ -305,7 +305,7 @@
     .hero::after { color:rgba(233,220,201,.055); }
     .eyebrow { color:#987653; border-color:rgba(148,116,84,.4); }
     .hero .eyebrow { color:#e3c9a8; border-color:rgba(227,201,168,.48); }
-    h1,h2 { font-family:'Cormorant Garamond',Georgia,serif; font-weight:500; letter-spacing:-.025em; }
+    h1,h2 { font-family:'Cormorant Garamond','Cormorant Garamond',serif; font-weight:500; letter-spacing:-.025em; }
     h1 { font-size:clamp(54px,7vw,91px); line-height:.98; color:#f3e9dc; }
     h1 em { color:#d9b98f; }
     .hero-copy { color:#d4c5b5; }
@@ -328,7 +328,7 @@
     .product-visual { background:radial-gradient(ellipse at 50% 65%,rgba(148,116,84,.16),transparent 48%),linear-gradient(145deg,#e9dece,#ded0bd); }
     .product-visual::before { border-color:rgba(115,83,57,.2); }
     .product-category { color:#8b6849; border-color:rgba(148,116,84,.34); }
-    .product-info h3 { color:#38291f; font-family:'Cormorant Garamond',Georgia,serif; font-size:23px; font-weight:600; line-height:1.05; }
+    .product-info h3 { color:#38291f; font-family:'Cormorant Garamond','Cormorant Garamond',serif; font-size:23px; font-weight:600; line-height:1.05; }
     .product-info p { color:#857363; }
     .product-bottom { border-color:rgba(73,55,45,.15); }
     .price { color:#49372d; font-weight:700; }
@@ -375,7 +375,7 @@
     .hero::after { color:rgba(216,191,145,.055); }
     .eyebrow { color:#c2a477; border-color:rgba(194,164,119,.42); }
     .hero .eyebrow { color:#e2cda9; border-color:rgba(226,205,169,.42); }
-    h1,h2 { color:#eee7dc; font-family:'Cormorant Garamond',Georgia,serif; }
+    h1,h2 { color:#eee7dc; font-family:'Cormorant Garamond','Cormorant Garamond',serif; }
     h1 { color:#f1e9dd; }
     h1 em { color:#d8bf91; }
     .hero-copy { color:#c8bba9; }
@@ -445,7 +445,7 @@
     .brand-name.top-brand {
       position:absolute; z-index:1; left:50%; top:50%; transform:translate(-50%,-50%);
       display:block; width:max-content; color:#e5c47d;
-      font-family:'Cormorant Garamond',Georgia,serif; font-size:30px;
+      font-family:'Cormorant Garamond','Cormorant Garamond',serif; font-size:30px;
       font-weight:600; letter-spacing:.28em;
       text-shadow:0 1px 0 rgba(255,240,200,.55), 0 2px 10px rgba(211,171,91,.2);
       transition:color .2s ease, text-shadow .2s ease;
@@ -539,13 +539,13 @@
     .cart-panel { position:absolute; right:max(24px,calc((100vw - var(--max))/2)); top:calc(100% + 9px); z-index:30; width:min(390px,calc(100vw - 28px)); max-height:min(70vh,580px); overflow:auto; padding:18px; background:#fff; color:#292722; border:1px solid rgba(49,44,36,.14); border-radius:18px; box-shadow:0 18px 55px rgba(25,22,17,.17); }
     .cart-panel[hidden] { display:none; }
     .cart-panel-head { display:flex; align-items:center; justify-content:space-between; padding-bottom:12px; border-bottom:1px solid rgba(49,44,36,.1); }
-    .cart-panel-head strong { font:600 22px 'Cormorant Garamond',Georgia,serif; }
+    .cart-panel-head strong { font:600 22px 'Cormorant Garamond','Cormorant Garamond',serif; }
     .cart-panel-head button { border:0; background:transparent; color:#77736c; font-size:25px; line-height:1; }
     .cart-items { display:grid; gap:13px; padding:14px 0; }
     .cart-empty { margin:0; color:#77736c; font-size:13px; text-align:center; padding:16px 0; }
     .cart-item { display:grid; grid-template-columns:62px 1fr auto; gap:11px; align-items:center; }
     .cart-item img,.cart-item-placeholder { width:62px; height:68px; object-fit:contain; border-radius:9px; background:#f0eee9; }
-    .cart-item-placeholder { display:grid; place-items:center; color:#a98750; font:600 18px Georgia,serif; }
+    .cart-item-placeholder { display:grid; place-items:center; color:#a98750; font:600 18px 'Cormorant Garamond',serif; }
     .cart-item-name { margin:0 0 3px; font-size:12px; font-weight:700; line-height:1.35; }
     .cart-item-price { margin:0; color:#80643a; font-size:12px; }
     .cart-quantity { display:flex; align-items:center; gap:8px; margin-top:7px; }
@@ -641,7 +641,7 @@
     /* Ajustes finales: marca más presente, encabezado limpio y CTA legible */
     header { border-bottom:0 !important; box-shadow:0 5px 20px rgba(0,0,0,.22); }
     .brand-mark { border:0 !important; outline:0 !important; box-shadow:none !important; transform:translateY(-50%) !important; }
-    .brand-mark span { display:block; color:#d8bf91; font-family:'Cormorant Garamond',Georgia,serif; font-size:30px; font-weight:600; }
+    .brand-mark span { display:block; color:#d8bf91; font-family:'Cormorant Garamond','Cormorant Garamond',serif; font-size:30px; font-weight:600; }
     .brand-name.top-brand { font-size:38px !important; letter-spacing:.30em !important; color:#f0d69e !important; opacity:1 !important; text-shadow:0 1px 0 rgba(255,240,200,.55),0 3px 16px rgba(211,171,91,.24) !important; }
     .whatsapp-cta, #contacto .whatsapp-cta, .empty-help .whatsapp-cta {
       color:#fff !important; background:#167a4b !important; border:1.5px solid #25a56a !important;
@@ -695,11 +695,11 @@
     .hero-about-visual { min-height:330px; display:grid; place-items:center; position:relative; }
     .hero-about-visual::after { content:""; position:absolute; top:0; bottom:0; right:-14%; width:42%; background:linear-gradient(90deg,transparent,rgba(196,168,120,.17),transparent); filter:blur(27px); pointer-events:none; }
     .hero-about-logo { width:min(100%,390px); aspect-ratio:1.12; display:flex; align-items:center; justify-content:center; flex-direction:column; gap:12px; border:1px dashed rgba(196,168,120,.28); background:radial-gradient(ellipse at center,rgba(196,168,120,.13),rgba(196,168,120,.025) 52%,transparent 76%); color:rgba(223,201,159,.58); }
-    .hero-about-logo span { font:500 clamp(110px,17vw,180px)/.8 'Cormorant Garamond',Georgia,serif; opacity:.5; }
+    .hero-about-logo span { font:500 clamp(110px,17vw,180px)/.8 'Cormorant Garamond','Cormorant Garamond',serif; opacity:.5; }
     .hero-about-logo small { font-size:9px; letter-spacing:.22em; text-transform:uppercase; color:#9a8b73; }
     .hero-about-copy { position:relative; padding:22px 0 22px 38px; }
     .hero-about-copy::before { content:""; position:absolute; left:0; top:3%; bottom:3%; width:1px; background:linear-gradient(transparent,rgba(196,168,120,.62),transparent); box-shadow:0 0 22px rgba(196,168,120,.2); }
-    .hero-about-copy h2 { max-width:520px; margin:20px 0; color:#e8c66b; background:linear-gradient(105deg,#a87922 0%,#f6e6a7 24%,#d6ad4d 48%,#fff0b5 68%,#b98529 100%); -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent; text-shadow:0 0 18px rgba(220,177,75,.16); font:500 clamp(34px,4.4vw,54px)/1.08 'Cormorant Garamond',Georgia,serif; letter-spacing:-.025em; }
+    .hero-about-copy h2 { max-width:520px; margin:20px 0; color:#e8c66b; background:linear-gradient(105deg,#a87922 0%,#f6e6a7 24%,#d6ad4d 48%,#fff0b5 68%,#b98529 100%); -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent; text-shadow:0 0 18px rgba(220,177,75,.16); font:500 clamp(34px,4.4vw,54px)/1.08 'Cormorant Garamond','Cormorant Garamond',serif; letter-spacing:-.025em; }
     .hero-about-copy h2 em { color:var(--gold-light); font-style:normal; }
     .hero-about-copy p { max-width:500px; color:#b9b2a6; font-size:14px; line-height:1.9; }
     .hero-about-back { margin-top:18px; border:1px solid rgba(196,168,120,.55); color:#e4d2b2; background:transparent; padding:12px 18px; font-size:11px; letter-spacing:.08em; text-transform:uppercase; }
@@ -806,7 +806,7 @@
     .detail-gallery .gallery-arrow { width:44px;height:44px; }
     .detail-copy { padding:10px 0; }
     .detail-brand { color:#8a6b37;font-size:11px;font-weight:800;letter-spacing:.18em;text-transform:uppercase; }
-    .detail-copy h2 { color:#171717;font:600 clamp(30px,4vw,46px)/1.08 'Cormorant Garamond',Georgia,serif;margin:12px 0; }
+    .detail-copy h2 { color:#171717;font:600 clamp(30px,4vw,46px)/1.08 'Cormorant Garamond','Cormorant Garamond',serif;margin:12px 0; }
     .detail-volume { display:inline-flex;margin:5px 0 18px;padding:9px 16px;border-radius:999px;background:linear-gradient(135deg,#f4e4bd,#d4b477);border:1px solid #bd995b;color:#4b3516;font-size:15px;font-weight:800;letter-spacing:.12em; }
     .detail-price { color:#171717;font-size:25px;font-weight:800;margin:18px 0; }
     .detail-description { color:#555;line-height:1.8;font-size:15px;white-space:pre-line; }
