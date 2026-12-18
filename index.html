@@ -997,9 +997,53 @@
     .detail-add { min-width:210px;margin-top:10px; }
     .detail-add:disabled { opacity:.45;cursor:not-allowed; }
     @media(max-width:700px){ .product-detail-layout{grid-template-columns:1fr;gap:20px}.detail-gallery{min-height:300px;max-height:430px}.detail-gallery img{max-height:390px}.detail-copy h2{font-size:34px}.detail-add{width:100%} }
-</style>
+
+    body:not(.store-ready) { visibility: hidden; }
+    body.storefront-locked { overflow: hidden; }
+    .storefront-gate {
+      position: fixed; inset: 0; z-index: 9999; display: grid; place-items: center;
+      overflow: hidden; background: #080808; opacity: 1; transition: opacity .45s ease;
+    }
+    .storefront-gate[hidden] { display: none; }
+    .storefront-gate.is-closing { opacity: 0; pointer-events: none; }
+    .storefront-gate > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    .storefront-gate::after {
+      content: ""; position: absolute; inset: 0;
+      background: linear-gradient(180deg, rgba(0,0,0,.16), rgba(0,0,0,.35) 42%, rgba(0,0,0,.82));
+    }
+    .storefront-gate-content {
+      position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center;
+      gap: 22px; padding: 28px; text-align: center;
+    }
+    .storefront-gate-brand {
+      color: #f3ead9; font: 600 clamp(30px,5vw,48px)/1 'Cormorant Garamond',serif;
+      letter-spacing: .34em; padding-left: .34em; text-shadow: 0 2px 18px rgba(0,0,0,.5);
+    }
+    .storefront-gate-kicker { color: #e0c99e; font-size: 10px; letter-spacing: .24em; text-transform: uppercase; }
+    .storefront-gate-button {
+      min-height: 50px; padding: 0 30px; border: 1px solid rgba(223,201,159,.85);
+      background: rgba(9,9,9,.72); color: #f3ead9; font-size: 11px; letter-spacing: .16em;
+      text-transform: uppercase; transition: background .2s ease, color .2s ease;
+    }
+    .storefront-gate-button:hover { background: #dfc99f; color: #111; }
+    @media (max-width: 600px) {
+      .storefront-gate > img { object-position: center; }
+      .storefront-gate-content { gap: 18px; }
+    }
+
+  </style>
 </head>
 <body>
+
+  <div class="storefront-gate" id="storefrontGate" hidden aria-label="Portada de AUREUS">
+    <img id="storefrontGateImage" alt="Portada de AUREUS">
+    <div class="storefront-gate-content">
+      <div class="storefront-gate-brand">AUREUS</div>
+      <div class="storefront-gate-kicker">Calidad premium · Santa Fe</div>
+      <button class="storefront-gate-button" id="enterStoreButton" type="button">Entrar al catálogo</button>
+    </div>
+  </div>
+
   <div class="announcement">AUREUS · Calidad premium · Santa Fe</div>
 
   <header>
@@ -1314,6 +1358,16 @@
       setText("#contacto .eyebrow", "contact_eyebrow");
       setText("#contacto h2", "contact_title");
       setText("#contacto p", "contact_description");
+      const gate = document.getElementById("storefrontGate");
+      const gateImage = document.getElementById("storefrontGateImage");
+      if (content.storefront_image) {
+        gateImage.src = content.storefront_image;
+        gate.hidden = false;
+        document.body.classList.add("storefront-locked");
+      } else {
+        gate.hidden = true;
+        document.body.classList.remove("storefront-locked");
+      }
     }
 
     function renderFilters() {
@@ -1444,6 +1498,7 @@
         emptyState.style.display = "block";
       } finally {
         loadingState.style.display = "none";
+        document.body.classList.add("store-ready");
       }
     }
 
@@ -1518,6 +1573,12 @@
     }
     aboutToggle.addEventListener("click", () => setAboutOpen(true));
     document.getElementById("aboutBack").addEventListener("click", () => setAboutOpen(false));
+    document.getElementById("enterStoreButton").addEventListener("click", () => {
+      const gate = document.getElementById("storefrontGate");
+      gate.classList.add("is-closing");
+      document.body.classList.remove("storefront-locked");
+      window.setTimeout(() => { gate.hidden = true; gate.classList.remove("is-closing"); }, 460);
+    });
 
     document.getElementById("year").textContent = new Date().getFullYear();
     loadStore();

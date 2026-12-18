@@ -22,6 +22,15 @@
     @media(max-width:700px){.grid{grid-template-columns:1fr}.heading{display:block}.panel{padding:17px}.top{min-height:68px}.top-right .muted{display:none}}
   
 .gallery-admin-list{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}.gallery-admin-item{position:relative;width:86px;height:100px;border:1px solid var(--line);background:#171717;padding:5px}.gallery-admin-item img{width:100%;height:100%;object-fit:contain}.gallery-admin-item button{position:absolute;right:-7px;top:-7px;border:0;border-radius:50%;width:23px;height:23px;background:#8f3932;color:white;font-weight:700;cursor:pointer}.gallery-admin-item small{display:block;color:var(--muted);font-size:9px;text-align:center}
+
+    .storefront-preview {
+      min-height: 180px; display: grid; place-items: center; overflow: hidden;
+      border: 1px solid var(--line); border-radius: 12px; background: #090909;
+      color: var(--muted); padding: 12px; text-align: center;
+    }
+    .storefront-preview img { display: block; max-width: 100%; max-height: 420px; object-fit: contain; border-radius: 8px; }
+    .storefront-help { margin: 8px 0 14px; color: var(--muted); font-size: 12px; }
+
 </style>
 </head>
 <body>
@@ -40,7 +49,7 @@
   <section id="dashboard" class="hidden">
     <div class="heading"><div><div class="eyebrow">Panel privado</div><h1>Administrar AUREUS</h1><p class="muted">Gestioná el catálogo y el contenido de tu tienda.</p></div></div>
     <nav class="tabs" aria-label="Secciones del administrador">
-      <button class="tab active" data-tab="products">Perfumes</button><button class="tab" data-tab="categories">Categorías</button><button class="tab" data-tab="content">Textos de la página</button>
+      <button class="tab active" data-tab="products">Perfumes</button><button class="tab" data-tab="categories">Categorías</button><button class="tab" data-tab="storefront">Portada de entrada</button><button class="tab" data-tab="content">Textos de la página</button>
     </nav>
 
     <section id="productsSection" class="tab-section">
@@ -71,6 +80,25 @@
       <div class="panel"><h2>Categorías existentes</h2><div class="table-wrap"><table><thead><tr><th>Nombre</th><th>Identificador</th><th>Acciones</th></tr></thead><tbody id="categoriesTable"></tbody></table></div></div>
     </section>
 
+
+    <section id="storefrontSection" class="tab-section hidden">
+      <div class="panel">
+        <h2>Portada de entrada</h2>
+        <p class="muted">Esta imagen aparece al entrar a la tienda, antes de ver el catálogo. Podés reemplazarla o quitarla cuando quieras.</p>
+        <div class="field">
+          <label for="storefrontImageInput">Elegir imagen de portada</label>
+          <input id="storefrontImageInput" type="file" accept="image/jpeg,image/png,image/webp">
+          <p class="storefront-help">JPG, PNG o WEBP. Máximo 5 MB. La imagen se adapta a celulares y computadoras.</p>
+        </div>
+        <div class="storefront-preview" id="storefrontPreview">Todavía no hay una imagen de portada.</div>
+        <div class="actions">
+          <button class="btn" type="button" id="saveStorefrontBtn">Guardar portada</button>
+          <button class="btn secondary" type="button" id="removeStorefrontBtn">Quitar imagen</button>
+        </div>
+        <p class="status" id="storefrontStatus" aria-live="polite"></p>
+      </div>
+    </section>
+
     <section id="contentSection" class="tab-section hidden">
       <div class="panel"><h2>Textos de la tienda</h2><p class="muted">Editá los textos principales que aparecen en la página pública. Dejá un campo vacío si preferís conservar el texto original.</p><form id="contentForm"><div class="grid" id="contentFields"></div><button class="btn" type="submit">Guardar textos</button><p class="status" id="contentStatus"></p></form></div>
     </section>
@@ -84,6 +112,10 @@
   const $ = id => document.getElementById(id);
   let currentUser = null, products = [], categories = [];
   let galleryDraft = [];
+  let storefrontImageUrl = "";
+  let storefrontDraftFile = null;
+  let storefrontPreviewUrl = null;
+  let storefrontRemoveRequested = false;
   function renderGalleryDraft(){const box=$("galleryAdminList");box.replaceChildren();galleryDraft.forEach((item,index)=>{const wrap=document.createElement("div");wrap.className="gallery-admin-item";const img=document.createElement("img");img.src=item.url||URL.createObjectURL(item.file);img.alt=`Foto ${index+1}`;const remove=document.createElement("button");remove.type="button";remove.textContent="×";remove.setAttribute("aria-label","Quitar foto");remove.addEventListener("click",()=>{galleryDraft.splice(index,1);renderGalleryDraft();});const label=document.createElement("small");label.textContent=index===0?"Principal":`Foto ${index+1}`;wrap.append(img,remove,label);box.append(wrap);});}
   const contentDefinitions = [
     ["announcement","Franja superior"],["hero_eyebrow","Texto pequeño del inicio"],["hero_title","Título principal"],
@@ -112,7 +144,7 @@
     $("logoutBtn").classList.remove("hidden");
     $("loginPanel").classList.add("hidden");
     $("dashboard").classList.remove("hidden");
-    await Promise.all([loadCategories(),loadProducts(),loadContent()]);
+    await Promise.all([loadCategories(),loadProducts(),loadContent(),loadStorefront()]);
   }
   async function checkSession() {
     const {data:{session}}=await supabaseClient.auth.getSession();
@@ -237,6 +269,85 @@
     if(result.error){status("categoryStatus",result.error.message,"error");return;}
     $("categoryForm").reset();$("categoryId").value="";$("categoryFormTitle").textContent="Agregar categoría";$("cancelCategoryBtn").classList.add("hidden");
     status("categoryStatus","Categoría guardada.","ok");await loadCategories();
+  });
+
+
+  function renderStorefrontPreview(url){
+    const box=$("storefrontPreview");
+    box.replaceChildren();
+    if(!url){box.textContent="Todavía no hay una imagen de portada.";return;}
+    const img=document.createElement("img");
+    img.src=url;img.alt="Vista previa de la portada de AUREUS";
+    box.append(img);
+  }
+  async function loadStorefront(){
+    const {data,error}=await supabaseClient.from("site_content").select("content_value").eq("content_key","storefront_image").maybeSingle();
+    if(error)throw error;
+    storefrontImageUrl=data?.content_value||"";
+    storefrontDraftFile=null;storefrontRemoveRequested=false;
+    $("storefrontImageInput").value="";
+    renderStorefrontPreview(storefrontImageUrl);
+    $("removeStorefrontBtn").disabled=!storefrontImageUrl;
+  }
+  $("storefrontImageInput").addEventListener("change",()=>{
+    const file=$("storefrontImageInput").files?.[0]||null;
+    if(storefrontPreviewUrl){URL.revokeObjectURL(storefrontPreviewUrl);storefrontPreviewUrl=null;}
+    if(!file){storefrontDraftFile=null;renderStorefrontPreview(storefrontImageUrl);return;}
+    if(!["image/jpeg","image/png","image/webp"].includes(file.type)||file.size>5*1024*1024){
+      $("storefrontImageInput").value="";storefrontDraftFile=null;
+      renderStorefrontPreview(storefrontImageUrl);
+      status("storefrontStatus","Elegí una imagen JPG, PNG o WEBP de hasta 5 MB.","error");
+      return;
+    }
+    storefrontDraftFile=file;storefrontRemoveRequested=false;
+    storefrontPreviewUrl=URL.createObjectURL(file);
+    renderStorefrontPreview(storefrontPreviewUrl);
+    status("storefrontStatus","Vista previa lista. Guardá para publicar el cambio.");
+  });
+  $("removeStorefrontBtn").addEventListener("click",()=>{
+    if(!storefrontImageUrl&&!storefrontDraftFile)return;
+    storefrontDraftFile=null;storefrontRemoveRequested=true;
+    if(storefrontPreviewUrl){URL.revokeObjectURL(storefrontPreviewUrl);storefrontPreviewUrl=null;}
+    $("storefrontImageInput").value="";
+    renderStorefrontPreview("");
+    status("storefrontStatus","La portada se quitará cuando guardes los cambios.");
+  });
+  $("saveStorefrontBtn").addEventListener("click",async()=>{
+    const btn=$("saveStorefrontBtn");btn.disabled=true;
+    status("storefrontStatus","Guardando portada...");
+    let uploadedPath=null;
+    try{
+      let nextUrl=storefrontImageUrl;
+      if(storefrontDraftFile){
+        const file=storefrontDraftFile;
+        const ext=file.name.split(".").pop().toLowerCase();
+        uploadedPath=`storefront/${crypto.randomUUID()}-portada.${ext}`;
+        const {error:uploadError}=await supabaseClient.storage.from("perfumes").upload(uploadedPath,file,{contentType:file.type,upsert:false});
+        if(uploadError)throw uploadError;
+        nextUrl=supabaseClient.storage.from("perfumes").getPublicUrl(uploadedPath).data.publicUrl;
+      }else if(storefrontRemoveRequested){
+        nextUrl="";
+      }else{
+        status("storefrontStatus","No hay cambios para guardar.");
+        return;
+      }
+      const {error}=await supabaseClient.from("site_content").upsert({content_key:"storefront_image",content_value:nextUrl},{onConflict:"content_key"});
+      if(error)throw error;
+      const oldPath=imageObjectPath(storefrontImageUrl);
+      if(oldPath&&(storefrontRemoveRequested||nextUrl!==storefrontImageUrl)){
+        const {error:removeError}=await supabaseClient.storage.from("perfumes").remove([oldPath]);
+        if(removeError)console.warn("La portada se actualizó, pero no se pudo borrar el archivo anterior:",removeError);
+      }
+      storefrontImageUrl=nextUrl;storefrontDraftFile=null;storefrontRemoveRequested=false;
+      if(storefrontPreviewUrl){URL.revokeObjectURL(storefrontPreviewUrl);storefrontPreviewUrl=null;}
+      $("storefrontImageInput").value="";
+      renderStorefrontPreview(storefrontImageUrl);
+      $("removeStorefrontBtn").disabled=!storefrontImageUrl;
+      status("storefrontStatus",storefrontImageUrl?"Portada guardada correctamente. Actualizá la tienda para verla.":"Portada eliminada. La tienda volverá a mostrarse sin pantalla de entrada.","ok");
+    }catch(err){
+      if(uploadedPath)await supabaseClient.storage.from("perfumes").remove([uploadedPath]);
+      status("storefrontStatus",err.message||"No se pudo guardar la portada.","error");
+    }finally{btn.disabled=false;}
   });
 
   async function loadContent(){
