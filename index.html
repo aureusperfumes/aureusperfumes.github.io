@@ -1635,6 +1635,173 @@
         margin-right:auto;
       }
     }
+
+    /* AUREUS · legibilidad premium: blanco cálido y detalles dorados */
+    #categoryProductsView:not([hidden]) {
+      background:#fbfaf7 !important;
+      color:#211d17 !important;
+    }
+    #categoryProductsView .category-page-kicker,
+    #categoryProductsView .catalog-subhead h3 { color:#72552b !important; }
+    #categoryProductsView .catalog-subhead { border-color:rgba(169,135,80,.3) !important; }
+    #categoryProductsView .product-card {
+      background:#fff !important;
+      color:#211d17 !important;
+      border:1px solid rgba(169,135,80,.3) !important;
+      box-shadow:0 10px 30px rgba(56,43,23,.08) !important;
+    }
+    #categoryProductsView .product-visual {
+      background:linear-gradient(145deg,#f5f0e5,#e8dcc4) !important;
+    }
+    #categoryProductsView .product-info {
+      background:#fff !important;
+      color:#211d17 !important;
+    }
+    #categoryProductsView .product-info h3,
+    #categoryProductsView .product-info strong,
+    #categoryProductsView .price { color:#211d17 !important; }
+    #categoryProductsView .product-info p,
+    #categoryProductsView .product-info small { color:#625b50 !important; }
+    #categoryProductsView .product-category { color:#795b2c !important; }
+    #categoryProductsView .catalog-back {
+      background:#f3ead8 !important;
+      color:#4a3517 !important;
+      border:1px solid #c7a66b !important;
+    }
+    #categoryProductsView .catalog-back:hover {
+      background:#c7a66b !important;
+      color:#17130d !important;
+    }
+
+    /* El detalle del perfume se abre como una ventana independiente */
+    #categoryProductsView #productDetailView:not([hidden]) {
+      position:fixed !important;
+      inset:0 !important;
+      z-index:100000 !important;
+      display:block !important;
+      width:100vw !important;
+      height:100vh !important;
+      height:100dvh !important;
+      box-sizing:border-box !important;
+      margin:0 !important;
+      padding:clamp(18px,4vw,42px) max(16px,calc((100vw - 1120px)/2)) 48px !important;
+      overflow-y:auto !important;
+      overflow-x:hidden !important;
+      -webkit-overflow-scrolling:touch !important;
+      overscroll-behavior:contain !important;
+      background:#fbfaf7 !important;
+      color:#211d17 !important;
+      border:0 !important;
+      border-radius:0 !important;
+      box-shadow:none !important;
+    }
+    #productDetailView .detail-back {
+      position:sticky !important;
+      top:0 !important;
+      z-index:2 !important;
+      margin:0 0 22px !important;
+      box-shadow:0 3px 14px rgba(40,30,15,.08);
+    }
+    #productDetailView .product-detail-layout {
+      max-width:1120px;
+      margin:0 auto;
+    }
+    #productDetailView .detail-gallery {
+      background:linear-gradient(145deg,#f5f0e5,#e8dcc4) !important;
+      border:1px solid rgba(169,135,80,.32) !important;
+    }
+    #productDetailView .detail-copy h2,
+    #productDetailView .detail-price { color:#211d17 !important; }
+    #productDetailView .detail-description { color:#514a40 !important; }
+    #productDetailView .detail-brand { color:#795b2c !important; }
+    #productDetailView .detail-add {
+      background:#211d17 !important;
+      color:#fff !important;
+      border-color:#211d17 !important;
+      min-height:48px !important;
+    }
+    #productDetailView .detail-add:hover {
+      background:#b18b4e !important;
+      border-color:#b18b4e !important;
+      color:#17130d !important;
+    }
+
+    /* Carrito flotante persistente, por encima de categorías y detalles */
+    #cartTrigger {
+      position:fixed !important;
+      right:16px !important;
+      bottom:18px !important;
+      z-index:100003 !important;
+      min-height:50px !important;
+      padding:0 17px !important;
+      background:#211d17 !important;
+      color:#fff !important;
+      border:1px solid #c7a66b !important;
+      box-shadow:0 8px 28px rgba(0,0,0,.25) !important;
+    }
+    #cartTrigger .cart-count {
+      background:#d8b978 !important;
+      color:#211d17 !important;
+      font-weight:900 !important;
+    }
+    #cartPanel {
+      position:fixed !important;
+      right:14px !important;
+      bottom:82px !important;
+      top:auto !important;
+      z-index:100004 !important;
+      width:min(390px,calc(100vw - 28px)) !important;
+      max-height:min(68dvh,580px) !important;
+      overflow:auto !important;
+      background:#fff !important;
+      color:#211d17 !important;
+      border:1px solid rgba(169,135,80,.45) !important;
+      box-shadow:0 18px 55px rgba(0,0,0,.28) !important;
+    }
+    #cartPanel[hidden] { display:none !important; }
+    #cartPanel .cart-panel-head strong,
+    #cartPanel .cart-item-name,
+    #cartPanel .cart-total-row strong { color:#211d17 !important; }
+    #cartPanel .cart-empty { color:#625b50 !important; }
+    #cartMoney {
+      position:fixed !important;
+      right:16px !important;
+      bottom:76px !important;
+      z-index:100003 !important;
+      background:#f3ead8 !important;
+      color:#4a3517 !important;
+      border:1px solid #c7a66b !important;
+      box-shadow:0 5px 18px rgba(0,0,0,.14) !important;
+      cursor:pointer !important;
+    }
+    .cart-added-feedback { animation:cartAddedPulse .65s ease !important; }
+    @keyframes cartAddedPulse {
+      0%,100% { transform:scale(1); }
+      35% { transform:scale(1.09); box-shadow:0 0 0 7px rgba(199,166,107,.25),0 8px 28px rgba(0,0,0,.25); }
+    }
+    @media(max-width:620px) {
+      #categoryProductsView:not([hidden]) { background:#fbfaf7 !important; }
+      #categoryProductsView #productDetailView:not([hidden]) {
+        padding:14px 14px 105px !important;
+      }
+      #productDetailView .detail-back { margin-bottom:16px !important; }
+      #productDetailView .detail-gallery { min-height:250px !important; }
+      #cartTrigger {
+        right:12px !important;
+        bottom:12px !important;
+        min-height:48px !important;
+      }
+      #cartPanel {
+        right:10px !important;
+        bottom:70px !important;
+        width:calc(100vw - 20px) !important;
+        max-height:65dvh !important;
+      }
+      #cartMoney {
+        right:12px !important;
+        bottom:67px !important;
+      }
+    }
 </style>
 </head>
 <body>
