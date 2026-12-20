@@ -1590,6 +1590,51 @@
     .hero-about-copy p { font-size:13px !important; line-height:1.65 !important; margin-bottom:11px !important; }
   }
 
+
+    /* AUREUS · vista de categoría como página independiente */
+    #categoryProductsView:not([hidden]) {
+      position:fixed !important;
+      inset:0 !important;
+      z-index:99999 !important;
+      width:100vw !important;
+      height:100vh !important;
+      height:100dvh !important;
+      box-sizing:border-box !important;
+      overflow-y:auto !important;
+      overflow-x:hidden !important;
+      overscroll-behavior:contain !important;
+      -webkit-overflow-scrolling:touch !important;
+      background:#111110 !important;
+      padding:clamp(24px,4vw,48px) 0 64px !important;
+      margin:0 !important;
+      display:block !important;
+    }
+    #categoryProductsView:not([hidden]) > * {
+      max-width:1200px;
+      margin-left:auto;
+      margin-right:auto;
+    }
+    #categoryProductsView .catalog-subhead {
+      position:relative;
+    }
+    #categoryProductsView .catalog-back {
+      min-height:42px;
+      cursor:pointer;
+      touch-action:manipulation;
+    }
+    @media(max-width:620px) {
+      #categoryProductsView:not([hidden]) {
+        padding:22px 0 42px !important;
+      }
+      #categoryProductsView .catalog-subhead,
+      #categoryProductsView .product-grid,
+      #categoryProductsView .empty-state,
+      #categoryProductsView .product-detail-view {
+        width:calc(100% - 28px);
+        margin-left:auto;
+        margin-right:auto;
+      }
+    }
 </style>
 </head>
 <body>
