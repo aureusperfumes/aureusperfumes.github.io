@@ -2032,6 +2032,8 @@
     const cartCount = document.getElementById("cartCount");
     const cartTotal = document.getElementById("cartTotal");
     const cartTotalRow = document.getElementById("cartTotalRow");
+    // Sacar los controles del carrito del header para que no queden atrapados detrás de las vistas a pantalla completa.
+    document.body.append(cartTrigger, cartPanel);
 
     function money(value) {
       return new Intl.NumberFormat("es-AR", { style: "currency", currency: "ARS", maximumFractionDigits: 0 }).format(Number(value) || 0);
@@ -2069,7 +2071,7 @@
         moneyBadge.textContent = "＄ " + money(total);
         moneyBadge.title = "Ver detalle del carrito";
         moneyBadge.addEventListener("click", () => setCartOpen(true));
-        cartTrigger.after(moneyBadge);
+        document.body.append(moneyBadge);
       }
       cartItems.replaceChildren();
       const checkoutActions = document.getElementById("checkoutActions");
